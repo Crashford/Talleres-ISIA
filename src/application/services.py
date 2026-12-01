@@ -1,5 +1,6 @@
 """Casos de uso compartidos por los adaptadores primarios."""
 
+import logging
 import secrets
 from dataclasses import dataclass
 from datetime import datetime
@@ -7,14 +8,18 @@ from collections.abc import Callable
 from contextlib import AbstractContextManager
 
 from src.application.dtos import IncidentCreatedResult, IncidentSLAResult
-from src.application.ports import IncidentRepositoryPort
-from src.domain.models import Incident, TriageResult
+from src.application.ports import (
+    DuplicateDetectorPort, IncidentRepositoryPort, IncidentSemanticSearchPort,
+)
+from src.domain.models import Incident, SimilarIncidentMatch, TriageResult
 from src.domain.sla_calculator import (
     evaluate_sla_status,
     resolve_created_at,
     resolve_reference_time,
 )
 from src.domain.triage_rules import classify_incident_report
+
+logger = logging.getLogger(__name__)
 
 INITIAL_STATUSES = ("OPEN", "IN_PROGRESS", "ESCALATION_REQUIRED")
 
@@ -56,8 +61,12 @@ class IncidentService:
     def __init__(
         self,
         repository_factory: Callable[[], AbstractContextManager[IncidentRepositoryPort]] | None = None,
+        semantic_store: IncidentSemanticSearchPort | None = None,
+        duplicate_detector: DuplicateDetectorPort | None = None,
     ) -> None:
         self._repository_factory = repository_factory
+        self._semantic_store = semantic_store
+        self._duplicate_detector = duplicate_detector
 
     def check_health(self) -> bool:
         if self._repository_factory is None:
@@ -116,8 +125,20 @@ class IncidentService:
                 raise ValidationError("El identificador ya existe; el incidente original no se modificó.")
             duplicate_of = (
                 repo.find_open_duplicates(triage.duplicate_group_key, ident)
-                if triage.duplicate_group_key else []
+                if triage.duplicate_group_key and self._duplicate_detector is None else []
             )
+        if self._duplicate_detector is not None:
+            result = self._duplicate_detector.detect_open_duplicates(
+                ident, title, raw_text, triage.duplicate_group_key
+            )
+            duplicate_of = result.duplicate_of
+        if self._semantic_store is not None:
+            try:
+                self._semantic_store.index_incident(
+                    ident, title, raw_text, incident.component, incident.status
+                )
+            except Exception as error:
+                logger.warning("Indexación semántica fallida: %s", type(error).__name__)
         return IncidentCreatedResult(
             incident_id=incident.incident_id,
             title=incident.title,
@@ -133,6 +154,15 @@ class IncidentService:
             is_duplicate=bool(duplicate_of),
             duplicate_of=duplicate_of,
         )
+
+    def search_similar_incidents(
+        self, query: str, limit: int = 5, only_open: bool = True,
+    ) -> list[SimilarIncidentMatch]:
+        if not isinstance(query, str) or not query.strip() or limit <= 0:
+            raise ValidationError("La consulta no puede estar vacía y limit debe ser positivo.")
+        if self._semantic_store is None:
+            raise RuntimeError("Almacén semántico no configurado.")
+        return self._semantic_store.search_similar(query, limit=limit, only_open=only_open)
 
     def evaluate_incident_sla(
         self, incident_id: str, reference_time: str | datetime | None = None

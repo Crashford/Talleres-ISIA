@@ -9,10 +9,9 @@ from src.adapters.inbound.api.schemas import (
     HealthResponse, TriageRequest, TriageResponse, ActiveIncidentsSummaryResponse,
     CreateIncidentRequest, IncidentCreatedResponse, SLAEvaluationResponse,
 )
-from src.adapters.outbound.factory import repository_factory
+from src.adapters.outbound.factory import create_incident_service, repository_factory
 from src.application.services import (
     IncidentNotFoundError,
-    IncidentService,
     PersistentStorageUnavailableError,
     ValidationError,
 )
@@ -20,7 +19,7 @@ from src.application.services import (
 
 def create_app(repo_factory=repository_factory) -> FastAPI:
     app = FastAPI(title="IncidentOps")
-    service = IncidentService(repo_factory)
+    service = create_incident_service(repo_factory)
 
     @app.get("/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}})
     def health() -> dict | JSONResponse:

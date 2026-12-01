@@ -12,7 +12,7 @@ from src.application.services import (
     PersistentStorageUnavailableError,
     ValidationError,
 )
-from src.adapters.outbound.factory import repository_factory
+from src.adapters.outbound.factory import create_incident_service, repository_factory
 
 app = typer.Typer()
 APPLICATION_ERRORS = (ValidationError, IncidentNotFoundError, PersistentStorageUnavailableError)
@@ -39,7 +39,7 @@ def main() -> None:
 @app.command()
 def health() -> None:
     """Verificar la conectividad con la base configurada."""
-    healthy = IncidentService(repository_factory).check_health()
+    healthy = create_incident_service(repository_factory).check_health()
     body = (
         {"status": "ok", "database": "connected"}
         if healthy
@@ -70,7 +70,7 @@ def summary(
 ) -> None:
     """Consultar incidentes activos y evaluación de SLA."""
     try:
-        result = IncidentService(repository_factory).get_active_incidents_summary(component, reference_time)
+        result = create_incident_service(repository_factory).get_active_incidents_summary(component, reference_time)
     except ValidationError as error:
         typer.echo(str(error), err=True)
         raise typer.Exit(code=1) from error
@@ -87,7 +87,7 @@ def create(
 ) -> None:
     """Registrar un incidente con almacenamiento persistente."""
     try:
-        result = IncidentService(repository_factory).create_incident(
+        result = create_incident_service(repository_factory).create_incident(
             title, raw_text, incident_id, created_at, status
         )
     except APPLICATION_ERRORS as error:
@@ -103,7 +103,7 @@ def sla(
 ) -> None:
     """Auditar el SLA de un incidente registrado."""
     try:
-        result = IncidentService(repository_factory).evaluate_incident_sla(incident_id, reference_time)
+        result = create_incident_service(repository_factory).evaluate_incident_sla(incident_id, reference_time)
     except APPLICATION_ERRORS as error:
         typer.echo(str(error), err=True)
         raise typer.Exit(code=1) from error

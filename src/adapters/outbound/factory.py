@@ -36,8 +36,27 @@ def repository_factory(database_url: str | None = None) -> Iterator[IncidentRepo
 create_repository = repository_factory
 
 
-def create_incident_service():
-    """Compone el caso de uso compartido por los adaptadores primarios."""
-    from src.application.services import IncidentService
+def create_incident_service(repo_factory=None):
+    """Compone el servicio, manteniendo inyección de repositorios para pruebas."""
+    import logging
+    from functools import partial
 
-    return IncidentService(repository_factory)
+    from src.application.services import IncidentService
+    from src.adapters.outbound.langgraph_duplicate_detector import (
+        HeuristicDuplicateDetector, LangGraphDuplicateDetector,
+    )
+
+    if repo_factory is not None and repo_factory is not repository_factory:
+        return IncidentService(repo_factory)
+    url = os.getenv("DATABASE_URL") or "sqlite:///:memory:"
+    factory = partial(repository_factory, url)
+    fallback = HeuristicDuplicateDetector(factory)
+    if url.startswith(POSTGRES_PREFIX) and os.getenv("GEMINI_API_KEY"):
+        try:
+            from src.adapters.outbound.pgvector_semantic_store import PgVectorIncidentSemanticStore
+
+            store = PgVectorIncidentSemanticStore(url)
+            return IncidentService(factory, store, LangGraphDuplicateDetector(store, fallback))
+        except Exception as error:
+            logging.getLogger(__name__).warning("IA no disponible: %s", type(error).__name__)
+    return IncidentService(factory, duplicate_detector=fallback)

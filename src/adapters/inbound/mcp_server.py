@@ -110,9 +110,30 @@ def build_tools(service: IncidentService):
             return {"status": "ok", "database": "connected"}
         return {"status": "error", "database": "unavailable"}
 
+    def search_similar_incidents(
+        query: str, limit: int = 5, only_open: bool = True,
+    ) -> dict:
+        """Busca incidentes mediante similitud coseno; no modifica registros.
+
+        Args:
+            query: Texto no vacío que describe la falla buscada.
+            limit: Máximo de resultados, entero positivo; por defecto 5.
+            only_open: True limita a estados abiertos; False incluye resueltos.
+        Returns:
+            Diccionario con matches, lista ordenada de incident_id, title,
+            component, status, similarity_score y snippet.
+        Raises:
+            ValidationError: Consulta vacía o límite no positivo.
+            RuntimeError: Almacén vectorial no configurado; también pueden
+                ocurrir errores de conexión o del proveedor de embeddings.
+        """
+        return {"matches": [asdict(item) for item in service.search_similar_incidents(
+            query, limit, only_open
+        )]}
+
     return {fn.__name__: fn for fn in (
         triage_incident, create_incident, get_active_incidents_summary,
-        evaluate_incident_sla, check_health,
+        evaluate_incident_sla, check_health, search_similar_incidents,
     )}
 
 

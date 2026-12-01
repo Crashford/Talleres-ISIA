@@ -59,3 +59,20 @@ class TriageResult:
     recommended_team: TeamName = "Backend-Core"
     duplicate_group_key: str = ""
 
+@dataclass(frozen=True)
+class SimilarIncidentMatch:
+    incident_id: str
+    title: str
+    component: str
+    status: IncidentStatus
+    similarity_score: float
+    snippet: str
+
+
+@dataclass(frozen=True)
+class DuplicateDetectionResult:
+    is_duplicate: bool
+    duplicate_of: list[str]
+    strategy: str
+    rationale: str
+    candidate_ids: list[str]

@@ -1,6 +1,8 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-incidentops}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-incidentops}
@@ -17,6 +19,9 @@ services:
     build: .
     environment:
       DATABASE_URL: "postgresql://${POSTGRES_USER:-incidentops}:${POSTGRES_PASSWORD:-incidentops}@db:5432/${POSTGRES_DB:-incidentops}"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
     ports:
       - "8000:8000"
     depends_on:

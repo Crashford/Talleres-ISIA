@@ -234,7 +234,8 @@ def test_bdd_e006_compose_structure() -> None:
     assert "uv" in dockerfile.lower()
     for pattern in (".git/", ".venv/", "__pycache__/", ".pytest_cache/", ".ruff_cache/", "evidence/"):
         assert pattern in dockerignore
-    assert "postgres:16-alpine" in compose
+    assert "pgvector/pgvector:pg16" in compose
+    assert "5432:5432" in compose
     assert "volumes:" in compose
     assert "pg_isready" in compose
     assert "service_healthy" in compose
