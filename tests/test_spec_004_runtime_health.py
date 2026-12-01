@@ -5,7 +5,6 @@ from datetime import datetime
 from pathlib import Path
 
 import psycopg
-import pytest
 from fastapi.testclient import TestClient
 from psycopg.rows import dict_row
 from typer.testing import CliRunner

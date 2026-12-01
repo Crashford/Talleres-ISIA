@@ -4,6 +4,7 @@
     "incidentops": {
       "type": "local",
       "enabled": true,
+      "timeout": 120000,
       "command": [
         "uv",
         "run",

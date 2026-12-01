@@ -1,7 +1,6 @@
 """Pruebas de regresión para la clasificación de IncidentOps."""
 import json
 import unittest
-from collections import defaultdict
 
 from src.domain.triage_rules import SAMPLE_DATA_PATH, classify_incident_report
 

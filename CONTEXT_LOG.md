@@ -318,3 +318,115 @@ Revisar la línea `Tokenizador activo: tiktoken (o200k_base)` en las tres salida
 **Incidentes y resolución:** el CI exigía un uv.lock actualizado; se resolvió y versionó mediante GitHub Actions (61b2066). La primera prueba detectó que la API capturaba DATABASE_URL al construirse (105 passed, 1 failed); se corrigió componiendo por petición (0fcc5a8). La revalidación aprobó Ruff, 106 pruebas y 10 subtests, y docker compose config -q ([run](https://github.com/Crashford/Talleres-ISIA/actions/runs/46687258063)). La rama histórica estaba integrada; se comprobó su ascendencia y SHA y se eliminó. Solo main permanece.
 
 **Límites:** no hubo ejecución en OpenCode con Gemini real ni un contenedor pgvector activo; los resultados semánticos son pruebas offline con dobles. No se modificaron reglas de triaje ni ADR históricos; la constitución requiere revisión formal para la evolución MCP/pgvector. Ver docs/WEEK3_GUIDED.md.
+
+## Semana 3 — Ejecución local y cierre de la práctica guiada
+
+**Fecha:** 2026-12-01
+
+**Estado:** Validación técnica y plenaria conceptual completadas.
+
+### Objetivo
+
+Validar localmente la implementación del adaptador MCP, la recuperación semántica mediante pgvector y el agente de detección de duplicados basado en LangGraph y Gemini, conservando los principios de arquitectura hexagonal establecidos durante las semanas anteriores.
+
+### Secuencia de ejecución
+
+| Etapa | Actividad | Resultado |
+|---|---|---|
+| 1 | Verificación del entorno local | Docker, OpenCode y dependencias disponibles. |
+| 2 | Configuración del servidor MCP | Conectividad y persistencia verificadas con SQLite. |
+| 3 | Carga de datos iniciales | Diez incidentes de ejemplo registrados. |
+| 4 | Evaluación heurística | Falso negativo demostrado mediante INC-3102. |
+| 5 | Configuración de Gemini | Credencial configurada y generación de embeddings exitosa. |
+| 6 | Configuración de PostgreSQL | Contenedor saludable y extensión pgvector 0.8.7 habilitada. |
+| 7 | Registro de INC-3201 | Persistencia e indexación verificadas con 768 dimensiones. |
+| 8 | Diagnóstico de rendimiento | Cuello de botella identificado en la conexión mediante Psycopg. |
+| 9 | Corrección de conectividad | Sustitución de localhost por 127.0.0.1. |
+| 10 | Registro de INC-3202 | Duplicado parafraseado detectado correctamente. |
+| 11 | Registro de INC-3203 | Incidente independiente no clasificado como duplicado. |
+| 12 | Búsqueda semántica | Recuperación ordenada de los tres incidentes. |
+| 13 | Validación estática | Ruff sin infracciones. |
+| 14 | Validación automatizada | 106 pruebas y 10 subpruebas exitosas. |
+| 15 | Plenaria | Tres preguntas conceptuales desarrolladas. |
+| 16 | Consolidación de evidencias | Creación de evidence/week3/RESULTADOS.md. |
+
+### Incidentes técnicos identificados
+
+| Identificador | Problema | Resolución | Estado |
+|---|---|---|---|
+| IT-01 | Motor Linux de Docker Desktop no disponible | Recuperación de la disponibilidad del motor. | Resuelto |
+| IT-02 | Incidentes inicialmente ausentes en SQLite | Revisión de la ruta de conexión y registro secuencial. | Resuelto |
+| IT-03 | API Key de Gemini no configurada | Configuración local en .env. | Resuelto |
+| IT-04 | Timeout en operaciones MCP | Diagnóstico con cProfile y conexión directa mediante IPv4. | Resuelto |
+| IT-05 | Dos importaciones no utilizadas | Corrección focalizada de la regla F401 de Ruff. | Resuelto |
+
+### Decisiones técnicas y operativas
+
+- Conservar SQLite como evidencia de la línea base heurística y PostgreSQL como almacenamiento independiente para la estrategia semántica.
+- Mantener la separación entre las responsabilidades de triaje y detección de duplicados.
+- Utilizar 127.0.0.1 en la configuración local de PostgreSQL para evitar la demora observada con localhost.
+- Conservar provisionalmente un timeout de 120000 milisegundos para el servidor MCP.
+- Limitar las correcciones de Ruff a las importaciones no utilizadas detectadas.
+- Preservar las credenciales y bases de datos locales fuera del control de versiones.
+- Centralizar los resultados experimentales en evidence/week3/RESULTADOS.md.
+
+Estas decisiones operativas no constituyen cambios en la arquitectura hexagonal ni sustituyen los ADR previamente establecidos.
+
+### Resultados experimentales relevantes
+
+- INC-3101: duplicado identificado mediante la estrategia heurística.
+- INC-3102: duplicado parafraseado no identificado mediante la estrategia heurística.
+- INC-3202: duplicado de INC-3201 identificado mediante la estrategia semántica.
+- INC-3203: incidente independiente correctamente descartado como duplicado, aunque clasificado incorrectamente como payments-gateway por las reglas de triaje.
+
+### Diagnóstico de rendimiento
+
+La búsqueda semántica presentó inicialmente un tiempo de ejecución de 130.75 segundos.
+
+El perfilado mediante cProfile identificó que 130.027 segundos correspondían al establecimiento de la conexión PostgreSQL mediante Psycopg.
+
+Se realizaron pruebas comparativas de conexión:
+
+- localhost: 5.05 segundos, utilizando un connect_timeout de 5 segundos.
+- 127.0.0.1: 0.02 segundos.
+
+Después de modificar DATABASE_URL, la búsqueda semántica se ejecutó en 0.52 segundos, conservando exactamente el mismo resultado y valor de similitud coseno.
+
+La reducción observada del tiempo de ejecución fue del 99.60%.
+
+El mecanismo específico que provocaba la demora asociada a localhost no fue confirmado de manera concluyente.
+
+### Verificación final
+
+- Ruff: All checks passed!
+- Pytest: 106 passed, 10 subtests passed in 4.98s.
+- MCP: conexión y herramientas operativas.
+- PostgreSQL: contenedor saludable.
+- pgvector: extensión 0.8.7.
+- Gemini: generación exitosa de embeddings de 768 dimensiones.
+- LangGraph: escenarios funcionales de detección de duplicados ejecutados satisfactoriamente.
+
+### Conclusiones de la plenaria
+
+1. La combinación de recuperación vectorial y verificación contextual permite abordar falsos negativos de las reglas literales y reducir el riesgo de falsos positivos de la similitud coseno.
+
+2. El cortocircuito condicional mejora la eficiencia al evitar invocaciones innecesarias al LLM, mientras que el fallback determinista favorece la resiliencia y la degradación controlada del sistema.
+
+3. El motor de triaje conserva sus limitaciones de interpretación contextual debido a la utilización de reglas literales if/elif.
+
+### Deuda técnica y limitaciones pendientes
+
+- Evolucionar el motor de triaje implementado en src/domain/triage_rules.py.
+- Mejorar la interpretación de negaciones, paráfrasis y contexto.
+- Evaluar la incorporación de capacidades semánticas en la clasificación de incidentes.
+- Incorporar mecanismos de observabilidad que permitan identificar explícitamente la estrategia utilizada por el detector de duplicados.
+- Obtener trazas de ejecución que permitan distinguir la activación del nodo verificador, el cortocircuito y el fallback.
+- Evaluar las estrategias sobre un conjunto de datos representativo antes de establecer conclusiones estadísticas sobre precisión y recall.
+
+### Referencia de evidencias
+
+Consultar evidence/week3/RESULTADOS.md para conocer los resultados experimentales, las métricas de rendimiento y el detalle de los incidentes técnicos.
+
+### Punto de continuidad
+
+La implementación y la validación local de la práctica guiada están completadas. Resta finalizar la actualización documental y publicar los cambios en GitHub antes de iniciar la práctica autónoma.
