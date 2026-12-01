@@ -37,3 +37,8 @@ uv run uvicorn src.adapters.inbound.api.app:app
 Plan: leer, aclarar requisitos y proponer tareas sin editar. Build: ejecutar exclusivamente lo aprobado y verificar. H003 y H004 están cerrados con evidencia real; conservar regresiones y ADR históricos, reportar evidencia real y limitaciones. Mantener este archivo operativo.
 
 DATABASE_URL por defecto sqlite:///:memory: (vacío); para compartir datos REST/CLI indicar un archivo SQLite. Skills en .opencode/skills/ y especificación H002 en specs/002-active-incidents-summary/. Las especificaciones cerradas de H003 y H004 están en specs/003-incident-lifecycle-sla/ y specs/004-postgres-container-runtime/.
+
+## Semana 3 — MCP y duplicados
+- src/adapters/inbound/mcp_server.py: seis herramientas MCP sobre IncidentService.
+- src/adapters/outbound/pgvector_semantic_store.py y langgraph_duplicate_detector.py: adaptadores secundarios, cableados desde factory.py.
+- docs/WEEK3_GUIDED.md: plan, checklist, pasos PowerShell y validaciones pendientes. No publicar .env ni resultados inventados.

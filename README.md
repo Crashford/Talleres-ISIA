@@ -82,3 +82,7 @@ uv run python -m src.adapters.inbound.cli summary --component payments-gateway -
 ```
 
 GET /api/v1/incidents/summary recibe component y reference_time opcionales. Devuelve OPEN e IN_PROGRESS, total_active, breached_count e incidents. La BD predeterminada es SQLite en memoria vacía; para consultar datos existentes, establecer DATABASE_URL=sqlite:///incidentops.db en API y CLI. No se siembran datos automáticamente ni se ofrecen endpoints de escritura. Ver specs/002-active-incidents-summary/quickstart.md.
+
+## Semana 3: MCP y duplicados semánticos
+
+Consultar [práctica guiada y checklist](docs/WEEK3_GUIDED.md) para configurar pgvector, Gemini y OpenCode. El triaje y SLA previos permanecen deterministas. Sin clave, se conserva la detección por heurística. Ejecutar `uv lock`, `uv sync`, Ruff y pytest antes de la demostración real.

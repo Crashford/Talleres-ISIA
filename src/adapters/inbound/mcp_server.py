@@ -1,6 +1,8 @@
 """Adaptador primario MCP: contrato tipado sobre IncidentService."""
 
 import json
+import logging
+import sys
 from dataclasses import asdict
 from datetime import datetime
 
@@ -146,4 +148,5 @@ def create_mcp_server(service: IncidentService | None = None):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
     create_mcp_server().run()

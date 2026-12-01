@@ -1,0 +1,95 @@
+# Semana 3 — Práctica guiada MCP, pgvector y LangGraph
+
+## Plan y alcance
+
+Evolución incremental de H001–H004. Mantener reglas de triaje y SLA, repositorios,
+contratos REST/CLI y pruebas anteriores. MCP delega en IncidentService; los
+puertos de búsqueda y duplicados separan el núcleo de la infraestructura.
+No se implementa el agente de triaje autónomo de la siguiente práctica.
+
+## Checklist de cambios
+
+- [x] 1.1 Declarar SDK MCP v2 y restricciones Ruff para las fronteras.
+- [x] 1.2 Implementar cinco herramientas MCP iniciales y serialización ISO 8601.
+- [x] 1.3 Registrar MCP local SQLite (commit 1469bae); añadir prueba de regresión léxica con las muestras.
+- [x] 2.1 Declarar LangGraph, Gemini y pgvector; configurar Compose y variables sin secretos.
+- [x] 2.2 Incorporar contratos, modelos y adaptador pgvector de 768 dimensiones e índice HNSW.
+- [x] 2.3 Implementar grafo de recuperación, verificación estructurada y fallback; centralizar composición.
+- [x] 2.4 Escribir pruebas offline con dobles en memoria; falta verificar ejecución.
+- [ ] Resolver y versionar uv.lock actualizado, ejecutar Ruff y pytest y registrar resultados reales.
+- [ ] Verificar Docker, OpenCode /mcp, carga real de muestras y los casos INC-3201–INC-3203 con Gemini.
+- [ ] Eliminar rama histórica ya integrada, si sigue apareciendo en GitHub.
+
+## Ejecución local (PowerShell)
+
+Desde la raíz, con Python 3.12, uv, Docker y OpenCode instalados:
+
+```powershell
+git switch main
+git pull --ff-only
+uv lock
+uv sync
+uv run ruff check src/
+uv run pytest -v
+docker compose config -q
+```
+
+El lockfile debe quedar actualizado y versionado; no publicar credenciales.
+Para reproducir la primera fase sin Gemini, usar las cuatro variables de
+OpenCode con DATABASE_URL SQLite y GEMINI_API_KEY vacía:
+
+```powershell
+$env:DATABASE_URL = "sqlite:///./incidentops_dev.db"
+$env:GEMINI_API_KEY = ""
+$env:GEMINI_MODEL = "gemini-3.5-flash-lite"
+$env:GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
+opencode
+```
+
+En OpenCode ejecutar /mcp. El estado final expone seis herramientas (en el
+primer commit eran cinco). Registrar las diez muestras de data/sample_incidents.json
+usando create_incident; como no tienen título, usar su id como título.
+Consultar get_active_incidents_summary. Registrar INC-3101 (502 y pagos con tarjeta)
+e INC-3102 (paráfrasis sin 502), según la guía; observar la correlación léxica.
+En SQLite search_similar_incidents reportará que no hay almacén semántico.
+
+## Demostración real PostgreSQL
+
+Copiar .env.example a .env, completar la clave en el archivo local y verificar
+que los modelos de la guía estén habilitados en Google AI Studio. La clave no
+se versiona. Cargar las variables en la terminal sin imprimir secretos:
+
+```powershell
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#=]+)=(.*)$') {
+        [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
+    }
+}
+docker compose up -d db
+docker compose ps
+opencode
+```
+
+Ejecutar /mcp y registrar mediante create_incident:
+
+| ID | Título | raw_text |
+|---|---|---|
+| INC-3201 | Error 502 en pasarela de pagos | URGENTE: El gateway de pagos devuelve HTTP 502 Bad Gateway en cobros con tarjeta. |
+| INC-3202 | Fallo al finalizar compra en checkout | Los clientes reportan que no pueden completar compras con tarjeta en la tienda web desde hace 10 minutos. |
+| INC-3203 | Saturación de tokens JWT en Redis | El gateway de pagos responde normal, pero el caché Redis de sesiones está rechazando tokens JWT por memoria llena. |
+
+Buscar con search_similar_incidents(query="no pasan los pagos con tarjeta en checkout").
+Guardar las respuestas JSON reales (sin claves). Se espera correlación de
+INC-3201 e INC-3202 y rechazo de INC-3203 como duplicado; no es evidencia de
+ejecución hasta comprobarlo con el proveedor real. SQLite y PostgreSQL son bases
+distintas; las muestras anteriores no migran automáticamente. Los incidentes
+históricos no indexados requieren un proceso explícito de reindexación futuro.
+
+## Reflexión
+
+La heurística exacta pierde paráfrasis; la similitud coseno recupera candidatos,
+pero no demuestra una misma causa raíz. La verificación estructurada restringe
+las decisiones a IDs recuperados. Sin candidatos se evita el LLM; ante errores
+se conserva la heurística, que puede seguir perdiendo paráfrasis. El triaje
+continúa siendo determinista y puede asignar distinta severidad, componente y
+equipo a una paráfrasis. Se conserva esa deuda para la práctica autónoma.
