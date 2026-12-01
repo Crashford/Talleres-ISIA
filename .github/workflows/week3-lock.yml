@@ -1,4 +1,4 @@
-name: Semana 3 - Resolver lockfile y verificar
+name: Semana 3 - Verificar y consolidar ramas
 on:
   push:
     branches: [main]
@@ -34,3 +34,14 @@ jobs:
         run: uv run --locked pytest -v
       - name: Compose config
         run: docker compose config -q
+      - name: Eliminar exclusivamente la rama histórica integrada
+        run: |
+          branch=practica-guiada-sdd-semana-2
+          expected=53f40a305b93848189effc374fd904206fdd75fc
+          actual=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          if [ -z "$actual" ]; then exit 0; fi
+          test "$actual" = "$expected"
+          git fetch --no-tags --unshallow origin || git fetch --no-tags origin
+          git fetch origin "refs/heads/$branch"
+          git merge-base --is-ancestor "$actual" HEAD
+          git push --force-with-lease="refs/heads/$branch:$expected" origin ":refs/heads/$branch"

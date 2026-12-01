@@ -16,7 +16,7 @@ No se implementa el agente de triaje autónomo de la siguiente práctica.
 - [x] 2.2 Incorporar contratos, modelos y adaptador pgvector de 768 dimensiones e índice HNSW.
 - [x] 2.3 Implementar grafo de recuperación, verificación estructurada y fallback; centralizar composición.
 - [x] 2.4 Escribir pruebas offline con dobles en memoria; falta verificar ejecución.
-- [ ] Resolver y versionar uv.lock actualizado, ejecutar Ruff y pytest y registrar resultados reales.
+- [x] Resolver y versionar uv.lock actualizado (commit 61b2066). Ruff pasó; primera ejecución pytest: 105 passed, 1 failed (cambio de DATABASE_URL después de crear la API). Corregido para componer el servicio por petición; revalidación pendiente.
 - [ ] Verificar Docker, OpenCode /mcp, carga real de muestras y los casos INC-3201–INC-3203 con Gemini.
 - [ ] Eliminar rama histórica ya integrada, si sigue apareciendo en GitHub.
 
@@ -93,3 +93,7 @@ las decisiones a IDs recuperados. Sin candidatos se evita el LLM; ante errores
 se conserva la heurística, que puede seguir perdiendo paráfrasis. El triaje
 continúa siendo determinista y puede asignar distinta severidad, componente y
 equipo a una paráfrasis. Se conserva esa deuda para la práctica autónoma.
+
+## Decisiones y gobernanza
+
+Se usa el SDK MCP v2 oficial y se publica PostgreSQL únicamente en 127.0.0.1:5432 para desarrollo. La constitución 1.1.0 describe MCP como futuro y fija postgres:16-alpine: esta práctica autoriza la evolución técnica, pero su enmienda formal y ADR quedan para revisión humana/trabajo autónomo, sin alterar los ADR históricos. Se mantiene el lockfile y las comprobaciones de CI.
