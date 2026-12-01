@@ -34,3 +34,10 @@ def repository_factory(database_url: str | None = None) -> Iterator[IncidentRepo
 
 
 create_repository = repository_factory
+
+
+def create_incident_service():
+    """Compone el caso de uso compartido por los adaptadores primarios."""
+    from src.application.services import IncidentService
+
+    return IncidentService(repository_factory)

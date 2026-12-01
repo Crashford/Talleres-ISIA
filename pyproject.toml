@@ -10,6 +10,7 @@ dependencies = [
     "uvicorn",
     "pydantic>=2,<3",
     "typer",
+    "mcp[cli]>=2,<3",
     "psycopg[binary]>=3.3.9",
 ]
 
