@@ -1,0 +1,36 @@
+name: Semana 3 - Resolver lockfile y verificar
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/week3-lock.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lock-and-verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolver y versionar solamente uv.lock
+        run: |
+          uv lock
+          if ! git diff --quiet -- uv.lock; then
+            git add uv.lock
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build(week3): resolve MCP and semantic agent dependencies"
+            git push origin HEAD:main
+          fi
+      - name: Instalar dependencias fijadas
+        run: uv sync --locked
+      - name: Ruff
+        run: uv run --locked ruff check src/
+      - name: Pytest
+        run: uv run --locked pytest -v
+      - name: Compose config
+        run: docker compose config -q
