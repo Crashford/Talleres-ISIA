@@ -85,4 +85,4 @@ GET /api/v1/incidents/summary recibe component y reference_time opcionales. Devu
 
 ## Semana 3: MCP y duplicados semánticos
 
-Consultar [práctica guiada y checklist](docs/WEEK3_GUIDED.md) para configurar pgvector, Gemini y OpenCode. El triaje y SLA previos permanecen deterministas. Sin clave, se conserva la detección por heurística. Ejecutar `uv lock`, `uv sync`, Ruff y pytest antes de la demostración real.
+Consultar [práctica guiada y checklist](docs/WEEK3_GUIDED.md) para configurar pgvector, Gemini y OpenCode. El triaje y SLA previos permanecen deterministas. Sin clave, se conserva la detección por heurística. El lockfile está versionado; ejecutar `uv sync --locked`, Ruff y pytest antes de la demostración real. La evidencia CI se encuentra en la guía.

@@ -308,3 +308,13 @@ Revisar la línea `Tokenizador activo: tiktoken (o200k_base)` en las tres salida
 | Ejecución del Reto 2 en chat limpio independiente | **Pendiente de ejecución real** |
 
 **Verificación efectivamente realizada:** `python -m unittest discover -s tests -v` → **20/20 pruebas aprobadas**; `python -m src.triage_rules` y `python -m src.sla_calculator` → salidas registradas en `evidence/`. La ejecución con `uv run` no se completó porque falló la instalación de `tiktoken` por falta de red. Los archivos de `evidence/` registran el método utilizado.
+
+## Semana 3 — Práctica guiada (2026-12-01)
+
+**Contexto:** evolución de IncidentOps H001–H004 según la guía de Semana 3. Se revisaron AGENTS.md, constitución, servicio, fábrica y CLI; se siguió un diseño incremental equivalente a Plan → Build, mediante GitHub, no mediante una sesión interactiva de OpenCode.
+
+**Cambios:** MCP v2 (5 herramientas iniciales y 6 finales), reglas Ruff, modelos y puertos puros, PostgreSQL 16 con pgvector/HNSW y embeddings 768, LangGraph con verificación estructurada, cortocircuito y fallback; composición compartida REST/CLI/MCP. Se escribieron pruebas deterministas sin credenciales.
+
+**Incidentes y resolución:** el CI exigía un uv.lock actualizado; se resolvió y versionó mediante GitHub Actions (61b2066). La primera prueba detectó que la API capturaba DATABASE_URL al construirse (105 passed, 1 failed); se corrigió componiendo por petición (0fcc5a8). La revalidación aprobó Ruff, 106 pruebas y 10 subtests, y docker compose config -q ([run](https://github.com/Crashford/Talleres-ISIA/actions/runs/46687258063)). La rama histórica estaba integrada; se comprobó su ascendencia y SHA y se eliminó. Solo main permanece.
+
+**Límites:** no hubo ejecución en OpenCode con Gemini real ni un contenedor pgvector activo; los resultados semánticos son pruebas offline con dobles. No se modificaron reglas de triaje ni ADR históricos; la constitución requiere revisión formal para la evolución MCP/pgvector. Ver docs/WEEK3_GUIDED.md.

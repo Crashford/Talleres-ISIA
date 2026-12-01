@@ -15,10 +15,10 @@ No se implementa el agente de triaje autónomo de la siguiente práctica.
 - [x] 2.1 Declarar LangGraph, Gemini y pgvector; configurar Compose y variables sin secretos.
 - [x] 2.2 Incorporar contratos, modelos y adaptador pgvector de 768 dimensiones e índice HNSW.
 - [x] 2.3 Implementar grafo de recuperación, verificación estructurada y fallback; centralizar composición.
-- [x] 2.4 Escribir pruebas offline con dobles en memoria; falta verificar ejecución.
-- [x] Resolver y versionar uv.lock actualizado (commit 61b2066). Ruff pasó; primera ejecución pytest: 105 passed, 1 failed (cambio de DATABASE_URL después de crear la API). Corregido para componer el servicio por petición; revalidación pendiente.
+- [x] 2.4 Escribir y ejecutar pruebas offline con dobles en memoria.
+- [x] Resolver y versionar uv.lock actualizado (commit 61b2066). Ruff pasó; primera ejecución pytest: 105 passed, 1 failed (cambio de DATABASE_URL después de crear la API). Corregido en 0fcc5a8: 106 passed, 10 subtests passed; Compose config correcto.
 - [ ] Verificar Docker, OpenCode /mcp, carga real de muestras y los casos INC-3201–INC-3203 con Gemini.
-- [ ] Eliminar rama histórica ya integrada, si sigue apareciendo en GitHub.
+- [x] Eliminar rama histórica ya integrada, tras verificar SHA y ascendencia. GitHub confirma que solo existe main.
 
 ## Ejecución local (PowerShell)
 
@@ -34,7 +34,7 @@ uv run pytest -v
 docker compose config -q
 ```
 
-El lockfile debe quedar actualizado y versionado; no publicar credenciales.
+El lockfile ya está actualizado y versionado; no publicar credenciales. Para uso normal basta uv sync --locked.
 Para reproducir la primera fase sin Gemini, usar las cuatro variables de
 OpenCode con DATABASE_URL SQLite y GEMINI_API_KEY vacía:
 
@@ -97,3 +97,12 @@ equipo a una paráfrasis. Se conserva esa deuda para la práctica autónoma.
 ## Decisiones y gobernanza
 
 Se usa el SDK MCP v2 oficial y se publica PostgreSQL únicamente en 127.0.0.1:5432 para desarrollo. La constitución 1.1.0 describe MCP como futuro y fija postgres:16-alpine: esta práctica autoriza la evolución técnica, pero su enmienda formal y ADR quedan para revisión humana/trabajo autónomo, sin alterar los ADR históricos. Se mantiene el lockfile y las comprobaciones de CI.
+
+## Evidencia CI — 2026-12-01
+
+- [Ejecución inicial](https://github.com/Crashford/Talleres-ISIA/actions/runs/46686965830): lockfile resuelto; Ruff correcto; pytest 105 passed y 1 failed por la regresión de configuración dinámica.
+- [Revalidación y consolidación](https://github.com/Crashford/Talleres-ISIA/actions/runs/46687258063): 106 passed, 10 subtests passed; Ruff correcto; docker compose config -q correcto; eliminación confirmada de practica-guiada-sdd-semana-2.
+- [CI de regresión Python 3.10 y 3.12](https://github.com/Crashford/Talleres-ISIA/actions/runs/46687257802): pasos de Ruff y pytest satisfactorios en ambas versiones.
+- El workflow temporal con permiso de escritura se retira tras cumplir su propósito. El CI habitual mantiene uv sync --locked y permisos de solo lectura.
+
+Las pruebas offline incluyen un repositorio y almacén semántico en memoria y un LLM determinista; no demuestran llamadas reales a Gemini ni la salud de una instancia pgvector. La demostración en OpenCode y la evaluación con datos reales siguen pendientes.
