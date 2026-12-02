@@ -6,6 +6,7 @@
 | H002 — Resumen de incidentes activos | Consultar incidentes actualmente activos, incumplimientos de SLA y filtrado por componente desde web y terminal. | Cerrado; evidencia en `evidence/H002-verificacion.md`. |
 | H003 — Ciclo de vida, duplicados y SLA | Registrar incidentes entrantes de forma persistente, alertar si existe otro equivalente abierto y auditar su SLA en cualquier instante de referencia. | Cerrado; evidencia en `evidence/H003-manual.md`, `evidence/H003-verificacion.md` y regresiones conservadas. |
 | H004 — Persistencia relacional dedicada y runtime en contenedores | Preparar la ejecución reproducible en contenedores con base de datos relacional dedicada y chequeo real de conectividad operativa. | Cerrado; dos arranques consecutivos, `api` y `db` healthy, `/health` HTTP 200, 96 pruebas y 10 subpruebas. Evidencia en `evidence/H004-verify.md`. |
+| H005 — Triaje Agéntico con Respaldo Determinista | Clasificar la severidad, el componente, el equipo responsable y la clave de correlación de los incidentes mediante un agente inteligente que utilice el historial de incidentes similares como referencia, preservando el motor determinista como respaldo automático en REST, CLI y MCP. | Planificado. |
 
 ## Cierre del taller autónomo
 
