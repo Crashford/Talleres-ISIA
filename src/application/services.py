@@ -10,6 +10,7 @@ from contextlib import AbstractContextManager
 from src.application.dtos import IncidentCreatedResult, IncidentSLAResult
 from src.application.ports import (
     DuplicateDetectorPort, IncidentRepositoryPort, IncidentSemanticSearchPort,
+    TriageClassifierPort,
 )
 from src.domain.models import Incident, SimilarIncidentMatch, TriageResult
 from src.domain.sla_calculator import (
@@ -22,6 +23,21 @@ from src.domain.triage_rules import classify_incident_report
 logger = logging.getLogger(__name__)
 
 INITIAL_STATUSES = ("OPEN", "IN_PROGRESS", "ESCALATION_REQUIRED")
+
+
+def _validate_identifier(incident_id: str) -> None:
+    if not isinstance(incident_id, str) or not incident_id.strip():
+        raise ValidationError("El identificador no puede estar vacío y debe ser texto.")
+
+
+def _validate_report(raw_text: str) -> None:
+    if not isinstance(raw_text, str) or not raw_text.strip():
+        raise ValidationError("El reporte no puede estar vacío y debe ser texto.")
+
+
+def _validate_identifier_and_report(incident_id: str, raw_text: str) -> None:
+    _validate_identifier(incident_id)
+    _validate_report(raw_text)
 
 
 class ValidationError(ValueError):
@@ -63,10 +79,12 @@ class IncidentService:
         repository_factory: Callable[[], AbstractContextManager[IncidentRepositoryPort]] | None = None,
         semantic_store: IncidentSemanticSearchPort | None = None,
         duplicate_detector: DuplicateDetectorPort | None = None,
+        triage_classifier: TriageClassifierPort | None = None,
     ) -> None:
         self._repository_factory = repository_factory
         self._semantic_store = semantic_store
         self._duplicate_detector = duplicate_detector
+        self._triage_classifier = triage_classifier
 
     def check_health(self) -> bool:
         if self._repository_factory is None:
@@ -77,12 +95,14 @@ class IncidentService:
         except Exception:
             return False
 
+    def _classify(self, incident_id: str, raw_text: str) -> TriageResult:
+        if self._triage_classifier is None:
+            return classify_incident_report(incident_id, raw_text)
+        return self._triage_classifier.classify(incident_id, raw_text)
+
     def triage_incident(self, incident_id: str, raw_text: str) -> TriageResult:
-        if not isinstance(incident_id, str) or not incident_id.strip():
-            raise ValidationError("El identificador no puede estar vacío y debe ser texto.")
-        if not isinstance(raw_text, str) or not raw_text.strip():
-            raise ValidationError("El reporte no puede estar vacío y debe ser texto.")
-        return classify_incident_report(incident_id, raw_text)
+        _validate_identifier_and_report(incident_id, raw_text)
+        return self._classify(incident_id, raw_text)
 
     def create_incident(
         self,
@@ -92,23 +112,23 @@ class IncidentService:
         created_at: str | datetime | None = None,
         status: str | None = None,
     ) -> IncidentCreatedResult:
-        if self._repository_factory is None:
-            raise RuntimeError("El alta requiere un repositorio.")
         if not isinstance(title, str) or not title.strip():
             raise ValidationError("El título no puede estar vacío y debe ser texto.")
+        _validate_report(raw_text)
         initial_status = status if status is not None else "OPEN"
         if initial_status not in INITIAL_STATUSES:
             raise ValidationError("El estado inicial debe ser OPEN, IN_PROGRESS o ESCALATION_REQUIRED.")
-        if incident_id is None:
-            ident = "INC-" + secrets.token_hex(4).upper()
-        elif isinstance(incident_id, str) and incident_id.strip():
-            ident = incident_id
-        else:
-            raise ValidationError("El identificador no puede estar vacío y debe ser texto.")
         try:
             created = resolve_created_at(created_at)
         except ValueError as error:
             raise ValidationError(str(error)) from error
+        if incident_id is None:
+            ident = "INC-" + secrets.token_hex(4).upper()
+        else:
+            _validate_identifier(incident_id)
+            ident = incident_id
+        if self._repository_factory is None:
+            raise RuntimeError("El alta requiere un repositorio.")
 
         with self._repository_factory() as repo:
             if not repo.supports_persistent_writes():
@@ -153,6 +173,8 @@ class IncidentService:
             consistency_ratio=triage.consistency_ratio,
             is_duplicate=bool(duplicate_of),
             duplicate_of=duplicate_of,
+            triage_strategy=triage.strategy,
+            similar_incident_ids=list(triage.similar_incident_ids),
         )
 
     def search_similar_incidents(

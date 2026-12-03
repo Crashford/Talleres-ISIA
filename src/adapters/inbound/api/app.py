@@ -17,9 +17,12 @@ from src.application.services import (
 )
 
 
-def create_app(repo_factory=repository_factory) -> FastAPI:
+def create_app(repo_factory=repository_factory, service_factory=None) -> FastAPI:
     app = FastAPI(title="IncidentOps")
+
     def service():
+        if service_factory is not None:
+            return service_factory()
         return create_incident_service(repo_factory)
 
     @app.get("/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}})

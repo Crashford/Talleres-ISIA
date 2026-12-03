@@ -24,6 +24,8 @@ def test_bdd_critical_payment_outage(client):
         "consistency_ratio": 1.0,
         "recommended_team": "Backend-Core",
         "duplicate_group_key": "payments-gateway:http-502-outage",
+        "strategy": "heuristic",
+        "similar_incident_ids": [],
     }
 
 

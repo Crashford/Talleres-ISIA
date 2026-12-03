@@ -32,7 +32,8 @@ def build_tools(service: IncidentService):
             raw_text: Descripción original no vacía del problema.
         Returns:
             Diccionario con incident_id, severity, component, rationale,
-            consistency_ratio, recommended_team y duplicate_group_key.
+            consistency_ratio, recommended_team, duplicate_group_key, strategy
+            y similar_incident_ids (lista de 0 a 3 IDs históricos).
         Raises:
             ValidationError: Identificador o reporte vacío/inválido.
         """
@@ -53,7 +54,8 @@ def build_tools(service: IncidentService):
         Returns:
             Diccionario con incident_id, title, component, severity, status,
             created_at, resolved_at, recommended_team, duplicate_group_key,
-            rationale, consistency_ratio, is_duplicate y duplicate_of.
+            rationale, consistency_ratio, is_duplicate, duplicate_of,
+            triage_strategy y similar_incident_ids (lista de 0 a 3 IDs).
         Raises:
             ValidationError: Campos vacíos, fecha inválida o ID ya existente.
             RuntimeError: Persistencia no configurada o no disponible.

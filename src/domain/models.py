@@ -58,6 +58,16 @@ class TriageResult:
     consistency_ratio: float = 1.0
     recommended_team: TeamName = "Backend-Core"
     duplicate_group_key: str = ""
+    strategy: str = "heuristic"
+    similar_incident_ids: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if self.strategy in {"heuristic", "heuristic_fallback"} and self.similar_incident_ids:
+            raise ValueError("Las estrategias heurísticas no admiten referencias similares.")
+        if len(self.similar_incident_ids) > 3:
+            raise ValueError("similar_incident_ids no puede superar tres identificadores.")
+        if len(set(self.similar_incident_ids)) != len(self.similar_incident_ids):
+            raise ValueError("similar_incident_ids no puede contener identificadores duplicados.")
 
 @dataclass(frozen=True)
 class SimilarIncidentMatch:

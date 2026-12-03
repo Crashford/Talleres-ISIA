@@ -1,6 +1,6 @@
 """DTOs de aplicación: independientes de Pydantic y de los adaptadores."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
 
@@ -22,6 +22,8 @@ class IncidentCreatedResult:
     consistency_ratio: float
     is_duplicate: bool
     duplicate_of: list[str]
+    triage_strategy: str = "heuristic"
+    similar_incident_ids: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)

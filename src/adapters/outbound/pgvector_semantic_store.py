@@ -1,4 +1,8 @@
-"""Almacenamiento semántico PostgreSQL; embeddings inyectables."""
+"""Almacenamiento semántico PostgreSQL; embeddings inyectables.
+
+``connect_timeout=5`` solo acota el establecimiento de la conexión; no limita
+embeddings, consultas ni el tiempo total de la operación.
+"""
 import os
 
 import numpy as np
@@ -54,7 +58,7 @@ class PgVectorIncidentSemanticStore:
         vector = self._vector(self.embeddings.embed_documents(
             [f"{title}\n{raw_text}"], output_dimensionality=DIMENSIONS
         )[0])
-        with psycopg.connect(self.dsn) as conn:
+        with psycopg.connect(self.dsn, connect_timeout=5) as conn:
             self._ensure_schema(conn)
             conn.execute("""
                 INSERT INTO incident_embeddings
@@ -74,7 +78,7 @@ class PgVectorIncidentSemanticStore:
         vector = self._vector(self.embeddings.embed_query(
             query_text, output_dimensionality=DIMENSIONS
         ))
-        with psycopg.connect(self.dsn) as conn:
+        with psycopg.connect(self.dsn, connect_timeout=5) as conn:
             self._ensure_schema(conn)
             rows = conn.execute("""
                 SELECT incident_id, title, component, status,

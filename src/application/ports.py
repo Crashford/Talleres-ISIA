@@ -4,6 +4,7 @@ from typing import Protocol, runtime_checkable
 
 from src.domain.models import (
     DuplicateDetectionResult, Incident, IncidentStatus, SimilarIncidentMatch,
+    TriageResult,
 )
 
 
@@ -35,3 +36,8 @@ class DuplicateDetectorPort(Protocol):
     def detect_open_duplicates(
         self, incident_id: str, title: str, raw_text: str, duplicate_group_key: str,
     ) -> DuplicateDetectionResult: ...
+
+
+@runtime_checkable
+class TriageClassifierPort(Protocol):
+    def classify(self, incident_id: str, raw_text: str) -> TriageResult: ...
