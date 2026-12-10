@@ -4,18 +4,18 @@
 
 | Métrica | dedup_langgraph_agent | dedup_heuristic_baseline |
 | --- | --- | --- |
-| duplicate_decision_exact/mean | 0.8750 | 0.8750 |
-| short_circuit_strategy/mean | 0.7500 | 0.0000 |
+| duplicate_decision_exact/mean | 1.0000 | 0.8750 |
+| short_circuit_strategy/mean | 0.3750 | 0.0000 |
 
 ## dedup_langgraph_agent
 
-Run ID: f1a7dd3dca9c4afaabb7b4612909bb04
+Run ID: 52f1d9b9b105468d8cac294a2c13a0c6
 Estado: FINISHED
 Trazas: 16
 
 ### (sin ID)
 
-Trace ID: tr-f9412a9c742fbc3eeedac6d2ae74c2e0
+Trace ID: tr-8ed0420979490d48a83f8b512b2cb779
 
 Entrada:
 
@@ -165,95 +165,7 @@ Entrada:
 Salida estructurada:
 
 ```json
-{
-  "sdk_http_response": {
-    "headers": {
-      "x-gemini-service-tier": "standard",
-      "content-type": "application/json; charset=UTF-8",
-      "vary": "Origin, X-Origin, Referer",
-      "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:47:06 GMT",
-      "server": "scaffolding on HTTPServer2",
-      "x-xss-protection": "0",
-      "x-frame-options": "SAMEORIGIN",
-      "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=695",
-      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-      "transfer-encoding": "chunked"
-    },
-    "body": null
-  },
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "media_resolution": null,
-            "code_execution_result": null,
-            "executable_code": null,
-            "file_data": null,
-            "function_call": null,
-            "function_response": null,
-            "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"Ninguno de los candidatos describe un problema de desfase UTC en los cronjobs de inventario ni comparte la misma causa raíz probable.\"\n}",
-            "thought": null,
-            "thought_signature": "b'\\x12\\xa3\\x01\\n\\xa0\\x01\\x01X\\xd5\\x07{\\x1b\\xb3Jgfn\\xc6k8\\xda\\xafZr\\x7f\\xe1#\\xe5)\\x0e{\\x8e9\\xfa\\xba\\xd4\\x0c\\xd5O\\x91\\x88`\\x8cV$\\xdcz\\xef\\xd6\\xb1\\xae\\x1a\\xb1@PXT\\x04E\\x9a0I\\x7f\\x06\\x0c\\xc7\\xcc\\x93\\x07(\\x10\\xaf\\x07a\\xcc\\x08\\xd6\\xe9\\xb8/>\\xd0\\xb1\\xf3\\xc8\\x02\\xe1~\\xf9\\xb4\\x14\\xd4\\xeb\\x86\\x07\\xa8\\x96K3\\xb3\\xb7\\xbd\\xf6g\\x99\\xf2\\xc9\\x83I\\xc7\\x0e\\xdbr\\x01\\x01\\x92\\x91+S\\r\\xf9\\xbd\\xa4P\\xe0\\xa51W!\\xe4.\\xaa)@g\\xdf\\xb0\\x7f\\xc5<\\xfd\\x87\\x83\\x05j}\\xcb\\xa2h\\xf0\\xfc-\\x83\\xcf\\x06b\\xe8\\xe1\\x0f\\xbe\\xbe)w\\x98\\xdd\\xad'",
-            "video_metadata": null,
-            "tool_call": null,
-            "tool_response": null,
-            "part_metadata": null,
-            "audio_transcription": null,
-            "media_processing": null,
-            "speech_metadata": null,
-            "document_metadata": null,
-            "spreadsheet_metadata": null,
-            "audio_metadata": null
-          }
-        ],
-        "role": "model"
-      },
-      "citation_metadata": null,
-      "finish_message": null,
-      "token_count": null,
-      "finish_reason": "STOP",
-      "grounding_metadata": null,
-      "avg_logprobs": null,
-      "index": 0,
-      "logprobs_result": null,
-      "safety_ratings": null,
-      "url_context_metadata": null,
-      "continuation_token": null
-    }
-  ],
-  "create_time": null,
-  "model_version": "gemini-3.5-flash-lite",
-  "prompt_feedback": null,
-  "response_id": "eskaa9S5Cpn70_gP_J60uQU",
-  "usage_metadata": {
-    "cache_tokens_details": null,
-    "cached_content_token_count": null,
-    "candidates_token_count": 45,
-    "candidates_tokens_details": null,
-    "prompt_token_count": 619,
-    "prompt_tokens_details": [
-      {
-        "modality": "TEXT",
-        "token_count": 619
-      }
-    ],
-    "thoughts_token_count": null,
-    "tool_use_prompt_token_count": null,
-    "tool_use_prompt_tokens_details": null,
-    "total_token_count": 664,
-    "traffic_type": null
-  },
-  "model_status": null,
-  "automatic_function_calling_history": [],
-  "parsed": {
-    "duplicate_ids": [],
-    "rationale": "Ninguno de los candidatos describe un problema de desfase UTC en los cronjobs de inventario ni comparte la misma causa raíz probable."
-  }
-}
+{}
 ```
 
 Justificación: N/D
@@ -272,11 +184,11 @@ Expectativas:
 | Feedback | Valor | Justificación / error |
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
-| short_circuit_strategy | no | Estrategia obtenida: langgraph_semantic_agent; esperada: semantic_short_circuit. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: semantic_short_circuit. El fallback no satisface el recorrido agéntico esperado. |
+| dedup_rationale_groundedness | yes | La justificacion del detector indica una coincidencia de clave de correlacion pero el resultado final determina que no es duplicado (is_duplicate: false) y no se asocia a ningun incidente previo, lo cual es coherente con la decision de no duplicacion y se alinea con la expectativa. |
 ### (sin ID)
 
-Trace ID: tr-ed9f5ee13dbb4fb6e8a6ff56d90450b4
+Trace ID: tr-5c31ad7f4edadaf221eddc25c01a50b0
 
 Entrada:
 
@@ -306,12 +218,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:47:05 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:36 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=151",
+      "server-timing": "gfet4t7; dur=304",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -1111,7 +1023,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-3a89e4dba77887fdabd63d615de83860
+Trace ID: tr-6ab4417c8db1cc55c674a7115548e190
 
 Entrada:
 
@@ -1268,12 +1180,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:47:04 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:35 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=1787",
+      "server-timing": "gfet4t7; dur=1571",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -1291,9 +1203,9 @@ Salida estructurada:
             "function_call": null,
             "function_response": null,
             "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"El nuevo incidente describe un problema específico de firma HMAC en webhooks hacia Slack, mientras que los candidatos abordan fallas totalmente distintas como un error 502 en pagos, certificados TLS, exposición de datos, lentitud en reportes y saturación de base de datos. Ninguno comparte la misma causa raíz o falla.\"\n}",
+            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"Ninguno de los candidatos describe un problema relacionado con webhooks hacia Slack o firmas HMAC inválidas. Los reportes cubren fallas en pasarelas de pago, certificados TLS, autorización de facturas, rendimiento de reportes y saturación de base de datos.\"\n}",
             "thought": null,
-            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{\\x12\\x8cP\\xb9\\xd6\\xc2}g3g\\xd5\\x06H\\xf2\\xae\\xfe{\\xbe8\\xdd\\xe1\\x99\\xd6w\\xf2$P\\xed\\xf0\\xfe=y2\\x15L\\x15\\x0c*\\x99\\xf0\\xcdWJT\\x8c\\xbc_+\\x99w&\\xeb_\\x7f\\x19\\xf3\\xd8\\x8cs\\xcd\\x07\\xe4\\x8e\\x1f(\\xd1Vy]\\xcad\"\\xbft\"\\x92\\xed\\xeb\\xe7\\x11\\xe5\\x8f\\xce~\\x96\\x84\\x8c]o\\xe9\\xc5\\xdf\\xbe\\xac\\x03/\\xffR#\\x18\\xd2\\x89\\xcb\"\\xdf\\xda\\x9bN\\xac\\xd2\\xb1\\xee.d\\xac-\\xe0\\xab\\xd7\\x92e\\xc5\\xf7\\xd8U\\xf0\\xf4v\\x07C\\xfe\\xf5\\xd7\\xda\\xdaf(\\x95\\x01\\xb5\\xd2\\xce\"\\x94\\xae\\xd6-\\xc9\\xb9 \\x99\\x7fV\\'\\x80\\x81'",
+            "thought_signature": "b\"\\x12\\xa3\\x01\\n\\xa0\\x01\\x01X\\xd5\\x07{\\xbbpa\\x03\\xf1\\x1c\\xc2e5\\xc2\\xf9g\\xe7\\x92\\x7f\\xa3@\\xdf\\xe5U\\x9a\\xe6_\\x82\\x8a\\xc5\\xcc:\\x1a\\x06e\\xd7\\x035\\x9a\\x03\\x9b\\xf9\\xa5^\\xcf\\x8ea\\xad\\xcb\\x04\\x93\\x9e(\\xaf\\t\\xd0\\xea\\xcc\\xad\\xcc\\x90\\xd1\\xcc9\\x03(3py;\\xbc\\xba_m=\\x1f\\xcdW\\x82\\x95\\x0e\\xba\\x92qPMT\\xcf\\x17}P\\x8fbq\\xff'(^D\\x93\\x8a\\xdb\\n\\xe2\\xee\\x81C\\x0e\\x08\\xaa\\xdcQU\\x9d\\xfc06q\\x08\\xc9\\xed\\x8d\\xba\\x1f\\xfa\\xda\\x03\\xf4\\xb3\\xb9\\x076\\x9cK\\xf0\\xc2\\xe3\\x84ZAs\\xb8m\\x95X\\xc8\\x81\\x8e\\xc0j\\x80\\xf9\\x13\\xd3Y\\xef\\xae\\xde\\x00\"",
             "video_metadata": null,
             "tool_call": null,
             "tool_response": null,
@@ -1324,11 +1236,11 @@ Salida estructurada:
   "create_time": null,
   "model_version": "gemini-3.5-flash-lite",
   "prompt_feedback": null,
-  "response_id": "dskaa5HQNuG9wbUP79iw0AQ",
+  "response_id": "gs4aa92kDeq_uMYPzImoyA4",
   "usage_metadata": {
     "cache_tokens_details": null,
     "cached_content_token_count": null,
-    "candidates_token_count": 84,
+    "candidates_token_count": 72,
     "candidates_tokens_details": null,
     "prompt_token_count": 625,
     "prompt_tokens_details": [
@@ -1340,14 +1252,14 @@ Salida estructurada:
     "thoughts_token_count": null,
     "tool_use_prompt_token_count": null,
     "tool_use_prompt_tokens_details": null,
-    "total_token_count": 709,
+    "total_token_count": 697,
     "traffic_type": null
   },
   "model_status": null,
   "automatic_function_calling_history": [],
   "parsed": {
     "duplicate_ids": [],
-    "rationale": "El nuevo incidente describe un problema específico de firma HMAC en webhooks hacia Slack, mientras que los candidatos abordan fallas totalmente distintas como un error 502 en pagos, certificados TLS, exposición de datos, lentitud en reportes y saturación de base de datos. Ninguno comparte la misma causa raíz o falla."
+    "rationale": "Ninguno de los candidatos describe un problema relacionado con webhooks hacia Slack o firmas HMAC inválidas. Los reportes cubren fallas en pasarelas de pago, certificados TLS, autorización de facturas, rendimiento de reportes y saturación de base de datos."
   }
 }
 ```
@@ -1369,10 +1281,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | no | Estrategia obtenida: langgraph_semantic_agent; esperada: semantic_short_circuit. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificacion del detector es tecnicamente coherente, se apoya en la ausencia de sintomas similares en los candidatos (que abordan pagos, certificados, etc., frente al webhook de Slack), no inventa causas y diferencia correctamente la falta de coincidencia real. |
 ### (sin ID)
 
-Trace ID: tr-cc7223de6976c6920558b331b932f085
+Trace ID: tr-88d12561bae1e1946287b8f3859dfefb
 
 Entrada:
 
@@ -1402,12 +1314,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:47:02 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:29 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=151",
+      "server-timing": "gfet4t7; dur=264",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -2207,7 +2119,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-28b3e3110eafd0b1205ec007f9cd2380
+Trace ID: tr-9eed6d5d51eb54220fdab75acf79cb8e
 
 Entrada:
 
@@ -2357,95 +2269,7 @@ Entrada:
 Salida estructurada:
 
 ```json
-{
-  "sdk_http_response": {
-    "headers": {
-      "x-gemini-service-tier": "standard",
-      "content-type": "application/json; charset=UTF-8",
-      "vary": "Origin, X-Origin, Referer",
-      "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:57 GMT",
-      "server": "scaffolding on HTTPServer2",
-      "x-xss-protection": "0",
-      "x-frame-options": "SAMEORIGIN",
-      "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=5984",
-      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-      "transfer-encoding": "chunked"
-    },
-    "body": null
-  },
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "media_resolution": null,
-            "code_execution_result": null,
-            "executable_code": null,
-            "file_data": null,
-            "function_call": null,
-            "function_response": null,
-            "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"El nuevo incidente describe un fallo de pg_dump debido a falta de espacio en disco en el volumen de respaldos, mientras que los candidatos abordan problemas completamente distintos como saturación del pool de conexiones en PostgreSQL, lentitud en dashboards y reportes, errores HTTP 502 en pasarela de pagos y vencimiento de certificados TLS. Ninguno comparte la causa raíz de disco lleno.\"\n}",
-            "thought": null,
-            "thought_signature": "b'\\x12\\xa3\\x01\\n\\xa0\\x01\\x01X\\xd5\\x07{\\x07\\x12\\xd0m\\xf6k\\xd9\\x94|L\\xac\\xac\\x14\\x8c\\x1b\\x1e\\x1e\\x90;I\\x06\\x919_|\\x81\\xe9\\x95\\t\\x192\\x18\\x8f[\\xe5_A&;C(:O\\x9d\\x97\\xf0\\x8aq\\xe4N\\xbaw\\xdf\\x84\\xa6\\x94et\\x13\\x12cj\\xab_\\xee\\xef\\x84\\x13{\\x16\\xdc{\\x0b\\xfa]VbS\\x05\\xdaY\\xce@o\\x98\\xe7\\xd2L\\xa5\\x07\\xbe\\x04\\xce\\xeb\\xf0\\xc2.Y\\xf3\\xcf\\xa7Sk\\xa1\\xe9<\\xad3\\xc2\\x98!\\xcc\\x9e\\xb4\\xb4\\xc5\\xda\\xe1\\x04\\xda\\x00\\x95r\\xf06\\xd0\\xa8\\xb7\\x9fR3\\xa4B\\xa7[\\xba\\xf9\\xd2\\x94\\x06\\x16\\xcch\\xd0A\\x11\\xa3\\x96\\xb0H\\x13\\x9b\\x13F\\xdc'",
-            "video_metadata": null,
-            "tool_call": null,
-            "tool_response": null,
-            "part_metadata": null,
-            "audio_transcription": null,
-            "media_processing": null,
-            "speech_metadata": null,
-            "document_metadata": null,
-            "spreadsheet_metadata": null,
-            "audio_metadata": null
-          }
-        ],
-        "role": "model"
-      },
-      "citation_metadata": null,
-      "finish_message": null,
-      "token_count": null,
-      "finish_reason": "STOP",
-      "grounding_metadata": null,
-      "avg_logprobs": null,
-      "index": 0,
-      "logprobs_result": null,
-      "safety_ratings": null,
-      "url_context_metadata": null,
-      "continuation_token": null
-    }
-  ],
-  "create_time": null,
-  "model_version": "gemini-3.5-flash-lite",
-  "prompt_feedback": null,
-  "response_id": "a8kaa_ObCKCAytMPx9K-mQk",
-  "usage_metadata": {
-    "cache_tokens_details": null,
-    "cached_content_token_count": null,
-    "candidates_token_count": 97,
-    "candidates_tokens_details": null,
-    "prompt_token_count": 634,
-    "prompt_tokens_details": [
-      {
-        "modality": "TEXT",
-        "token_count": 634
-      }
-    ],
-    "thoughts_token_count": null,
-    "tool_use_prompt_token_count": null,
-    "tool_use_prompt_tokens_details": null,
-    "total_token_count": 731,
-    "traffic_type": null
-  },
-  "model_status": null,
-  "automatic_function_calling_history": [],
-  "parsed": {
-    "duplicate_ids": [],
-    "rationale": "El nuevo incidente describe un fallo de pg_dump debido a falta de espacio en disco en el volumen de respaldos, mientras que los candidatos abordan problemas completamente distintos como saturación del pool de conexiones en PostgreSQL, lentitud en dashboards y reportes, errores HTTP 502 en pasarela de pagos y vencimiento de certificados TLS. Ninguno comparte la causa raíz de disco lleno."
-  }
-}
+{}
 ```
 
 Justificación: N/D
@@ -2464,11 +2288,11 @@ Expectativas:
 | Feedback | Valor | Justificación / error |
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
-| short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
+| dedup_rationale_groundedness | no | La justificacion del detector es extremadamente vaga ('Coincidencia de clave de correlacion') y no aborda los sintomas especificos del incidente ni justifica adecuadamente por que no es un duplicado, a pesar de que el resultado de no duplicidad es correcto segun las expectativas. |
 ### (sin ID)
 
-Trace ID: tr-f94d1baec602a1ef12524897e252f96c
+Trace ID: tr-7217432ffc52bb82df829dfe2ed820a2
 
 Entrada:
 
@@ -2498,12 +2322,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:50 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:20 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=255",
+      "server-timing": "gfet4t7; dur=203",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -3303,7 +3127,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-ef2fb7287e4377994bc44ae5b893a659
+Trace ID: tr-1eb30f2e194448852562860535836221
 
 Entrada:
 
@@ -3460,12 +3284,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:45 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:18 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=10934",
+      "server-timing": "gfet4t7; dur=1599",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -3483,9 +3307,9 @@ Salida estructurada:
             "function_call": null,
             "function_response": null,
             "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"Ninguno de los candidatos describe una falla o causa raíz equivalente a la saturación de tokens JWT en el caché de Redis del nuevo incidente.\"\n}",
+            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"Ninguno de los candidatos describe una falla o causa raíz relacionada con la saturación de tokens JWT en el caché Redis de sesiones.\"\n}",
             "thought": null,
-            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{D\\x9a\\xf6\\x9ah\\xde\\x01v\\xa9\\xe3\\xc0\\x8f\\xed\\x9d\\x85\\xe7r\\xad3A\\xfc\\xb5\\xcaPy\\xf5\\xd4\\x80\\xbc\\xcb\\xa0wK\\x17w\\xb9\\xe9!@\\x89\\xfafd\\xca\\xa51iRo\\x18=\\xd3\\xb3H\\xbdsoV/\\xcc\\x17\\xc3\\x01z\\x17QA\\'Jg\\rce\\xca\\xcc\\xca\\xfc\\x90\\xa7\\xc5\\xa9\\xbb\\xba\\x7fZc\\x94\\xc0\\x93\\x04\\x0eo\\xc5\\xe0\\xd6\\x88\\xc5\\t\\xde\\x05@\\xff\\xe8\\xf2k3\\xbc\\xb7<\\xe8;0\\xceE \\xd8LX~\\xe3s\\x1da~\\x8b\\xd9\\xa3S\\x07\\x93\\x19\"\\xea\\x85\\x96_<8xk\\x08>F\\xf1\\x0f\\x06\\x97\\xd0\\xa2\\xbdd;n\\x84u4'",
+            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{=\\x92\\xad\\x04n\\x86C\\x0f\\xf8\\xce\\xd0a\\x07\\xb4\\xe0\\xe3PG\\xc2Vln\\xf7\\x03\\x16\\x18\\xf1C&9\\x9c\\x90}\\xb2\\x89\\xa7\\x06-\\x91\\xd1D\\x83s\\xceq\\xed\\xe9\\xbf\\xb3\\xf9\"\\xba\\xf5\\xe5\\x08\\xdb\\xbe\\xcaw\\x8e}*xSc\\xfd>\\x17\\xde\\x92\\xb7\\xd2\\xa6\\xf2r?Gn\\xadM\\x12#\\xd1x\\x19{\\xfc\\xde\\xe7\\xd6\\xfa|\\xb2\\xcbU\\xe9H\\xe8W\\x7f\\x18\\xd1\\x90\\x9c.X\\x03\\rk\\xa8tPz\\x95F\\x8c\\xd7\\xfc\\xbe\\xc1\\xb6]\\x8c*\\xfd\\xa4\\xf6\\xc4-\\xaf\\x86nME\\xab\\x98\\x18a*2\\xb8\\x1b\\x08\\xa5\\xf8@TJwM\\xee\\x90\\xe18i('",
             "video_metadata": null,
             "tool_call": null,
             "tool_response": null,
@@ -3516,11 +3340,11 @@ Salida estructurada:
   "create_time": null,
   "model_version": "gemini-3.5-flash-lite",
   "prompt_feedback": null,
-  "response_id": "Wskaa5SlGaWF1sgPs7_YuQw",
+  "response_id": "cM4aa93bJbbJiLMPq-bz8Qw",
   "usage_metadata": {
     "cache_tokens_details": null,
     "cached_content_token_count": null,
-    "candidates_token_count": 46,
+    "candidates_token_count": 44,
     "candidates_tokens_details": null,
     "prompt_token_count": 622,
     "prompt_tokens_details": [
@@ -3532,14 +3356,14 @@ Salida estructurada:
     "thoughts_token_count": null,
     "tool_use_prompt_token_count": null,
     "tool_use_prompt_tokens_details": null,
-    "total_token_count": 668,
+    "total_token_count": 666,
     "traffic_type": null
   },
   "model_status": null,
   "automatic_function_calling_history": [],
   "parsed": {
     "duplicate_ids": [],
-    "rationale": "Ninguno de los candidatos describe una falla o causa raíz equivalente a la saturación de tokens JWT en el caché de Redis del nuevo incidente."
+    "rationale": "Ninguno de los candidatos describe una falla o causa raíz relacionada con la saturación de tokens JWT en el caché Redis de sesiones."
   }
 }
 ```
@@ -3561,10 +3385,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificación del detector es técnicamente coherente con la decisión de no duplicidad, ya que se apoya correctamente en que ninguno de los candidatos aborda la causa raíz específica de la saturación de tokens JWT en el caché de Redis. La explicación está respaldada por los datos disponibles y la referencia humana, sin inventar causas ni confundir similitudes superficiales. |
 ### (sin ID)
 
-Trace ID: tr-22ca8e58b9544a85c27078b66b235f35
+Trace ID: tr-3cfdcb69d1f57602cadc5c527c88bb54
 
 Entrada:
 
@@ -3594,12 +3418,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:33 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:15 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=260",
+      "server-timing": "gfet4t7; dur=247",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -4399,7 +4223,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-7764b65d790e5c412839749b0cb5b7f8
+Trace ID: tr-9047caad0a7d08d0609cc1274ca0597e
 
 Entrada:
 
@@ -4556,12 +4380,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:33 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:10 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=2332",
+      "server-timing": "gfet4t7; dur=5456",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -4579,9 +4403,9 @@ Salida estructurada:
             "function_call": null,
             "function_response": null,
             "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [\n    \"INC-1001\"\n  ],\n  \"rationale\": \"El incidente INC-1001 describe una falla directa en el gateway de pagos con error HTTP 502 impidiendo procesar tarjetas de crédito desde hace 12 minutos, lo cual coincide exactamente con la causa raíz del fallo al finalizar compras en el checkout reportado en el nuevo incidente.\"\n}",
+            "text": "{\n  \"duplicate_ids\": [\n    \"INC-1001\"\n  ],\n  \"rationale\": \"El nuevo incidente describe un fallo al finalizar compras con tarjeta en el checkout, lo cual coincide exactamente con la causa raíz y el síntoma reportado en el incidente INC-1001 sobre el error HTTP 502 en el gateway de pagos que impide cobrar con tarjeta.\"\n}",
             "thought": null,
-            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{\\xa1\\x01\\x06V\\xaf\\x7f(>0\\xa9\\xd8H\\x1d\\x8c\\xa8c\\x93\\xfaX\\xdc\\xf4\\x9b*\\x1b\\xc7\\x1f\\xac\\x81\\x82(Nib\\xa7\\x14sn\\x8c\\x07Hw>\\xe0 \\xea\\x0e2\\xa5\\xe7\\x91r]>nyq\\xc9=\\xdbG>t)\\x8a\\x1d\\xe5\\xe5*\\x87\\xa8/\\r\\xc2oQ\\xb6]\\x9a\\xae\\x80\\x00\\xe3\\x004.R\\xecJ\\xa3j\\xf6\\x892\\xf0\\x05B\\x1d\\x1c\\x97\\xd2e\\tA\\tg\\x89-\\x0c\\xf0\\xde}o~\\xbd*\\xf0\\xb7\\xf3\\xca\\xe7\\xa3\\xf7\\x0c)\\x8f\\x95\\xf5\\xc99\\xe7\\x10\\xddcoNR\\xf1\\x8c\\xee\\x9c\\n\\xe4\\xfd\\xe8\\x11\\xd5\\xc5\\x8bD\\x84\\xa4^\\xaax=\\xe3'",
+            "thought_signature": "b\"\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{&\\x86\\x19!\\xa7b\\xb6-CjH\\xf8\\xa4\\xc7g(*\\xe3\\xf51\\x1ciZ\\x85\\xaf\\xbe\\x92S\\xd6\\r\\x87\\x04\\xd0\\xce\\xd9\\xd7\\xd3\\xf99\\xfe\\xcc\\x11\\xb4q~<\\x90\\x912{\\x85\\xd2\\xe13\\xe3GY\\xa9%\\x9d\\xc3#\\xdfrc\\xd3;I\\xc7Ys\\xc4\\xb34\\x18\\x11\\x15\\x1b\\xa2:\\x06x7\\xdb\\n)\\x1d\\xf6\\xe9\\xaf4\\x94\\x0b\\xec\\xdcd'\\x93Dq\\xe9\\xa9` \\x9c\\xc0\\xb2\\x16i\\x85\\xbd\\xb4N\\xd7o\\x0cV\\x9f\\xb6\\x08!f\\x98\\x16\\xf3g\\xecWA\\x1f\\x1b\\x18\\xd6ux\\xfc\\xe4\\x7f\\x0ct\\x9fT>K\\xdb\\xe0\\xc9q\\xd4\\x99\\x03\\xa7A\\x9f\\x1a.\"",
             "video_metadata": null,
             "tool_call": null,
             "tool_response": null,
@@ -4612,11 +4436,11 @@ Salida estructurada:
   "create_time": null,
   "model_version": "gemini-3.5-flash-lite",
   "prompt_feedback": null,
-  "response_id": "Vskaa63bLcrTiLMP-c6UqA8",
+  "response_id": "Zc4aa5uQEsXPiLMPurn0mAo",
   "usage_metadata": {
     "cache_tokens_details": null,
     "cached_content_token_count": null,
-    "candidates_token_count": 92,
+    "candidates_token_count": 88,
     "candidates_tokens_details": null,
     "prompt_token_count": 631,
     "prompt_tokens_details": [
@@ -4628,7 +4452,7 @@ Salida estructurada:
     "thoughts_token_count": null,
     "tool_use_prompt_token_count": null,
     "tool_use_prompt_tokens_details": null,
-    "total_token_count": 723,
+    "total_token_count": 719,
     "traffic_type": null
   },
   "model_status": null,
@@ -4637,7 +4461,7 @@ Salida estructurada:
     "duplicate_ids": [
       "INC-1001"
     ],
-    "rationale": "El incidente INC-1001 describe una falla directa en el gateway de pagos con error HTTP 502 impidiendo procesar tarjetas de crédito desde hace 12 minutos, lo cual coincide exactamente con la causa raíz del fallo al finalizar compras en el checkout reportado en el nuevo incidente."
+    "rationale": "El nuevo incidente describe un fallo al finalizar compras con tarjeta en el checkout, lo cual coincide exactamente con la causa raíz y el síntoma reportado en el incidente INC-1001 sobre el error HTTP 502 en el gateway de pagos que impide cobrar con tarjeta."
   }
 }
 ```
@@ -4661,10 +4485,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1001']; esperado: ['INC-1001']. |
 | short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | no | El detector asume y añade un detalle técnico específico (error HTTP 502) que no está presente en los datos de entrada ni en las notas de la referencia (la cual indica que no se menciona dicho error), inventando una causa técnica no sustentada en los datos disponibles. |
 ### (sin ID)
 
-Trace ID: tr-3ede343a3159dc6d6e73821836c8f477
+Trace ID: tr-10d26a2fdae8e77952fca06bcf70075f
 
 Entrada:
 
@@ -4694,12 +4518,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:30 GMT",
+      "date": "Thu, 10 Dec 2026 16:08:04 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=251",
+      "server-timing": "gfet4t7; dur=278",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -5499,7 +5323,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-b1055c35a6cc3d9aeb3ead07e0050f72
+Trace ID: tr-69f9e49224659c3bdaf290453bd92ded
 
 Entrada:
 
@@ -5649,95 +5473,7 @@ Entrada:
 Salida estructurada:
 
 ```json
-{
-  "sdk_http_response": {
-    "headers": {
-      "x-gemini-service-tier": "standard",
-      "content-type": "application/json; charset=UTF-8",
-      "vary": "Origin, X-Origin, Referer",
-      "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:29 GMT",
-      "server": "scaffolding on HTTPServer2",
-      "x-xss-protection": "0",
-      "x-frame-options": "SAMEORIGIN",
-      "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=2069",
-      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-      "transfer-encoding": "chunked"
-    },
-    "body": null
-  },
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "media_resolution": null,
-            "code_execution_result": null,
-            "executable_code": null,
-            "file_data": null,
-            "function_call": null,
-            "function_response": null,
-            "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [],\n  \"rationale\": \"Ninguno de los candidatos describe la misma falla o causa raíz que el nuevo incidente. El nuevo incidente trata sobre la lentitud al abrir la pestaña de clientes corporativos con más de 10,000 registros. Los candidatos describen problemas en un dashboard de reportes distintos (INC-1003), lentitud en exportación a Excel (INC-1009), saturación en el pool de base de datos (INC-1005), una vulnerabilidad de seguridad (INC-1007) y un cambio cosmético de interfaz (INC-1004). La similitud textual no es suficiente para confirmar una misma causa raíz.\"\n}",
-            "thought": null,
-            "thought_signature": "b\"\\x12\\xa3\\x01\\n\\xa0\\x01\\x01X\\xd5\\x07{\\x1bF\\x93\\x83kQ2o\\xe3\\xe6\\x88\\xc1\\xf7X~V\\xf85\\xeev\\\\\\xb8\\xc8\\xe5._\\xe6#=\\xf4Z\\xd6i-\\xabN\\x1ae\\xb4O>\\xa7\\x9f\\xea[\\x0b\\x9f\\x84D\\x1fB\\x81\\xa5)\\xd6X\\xb3\\xa0dcCWmx\\xdd\\x83om\\xa2\\x7f\\xf2\\x1a\\x80'/\\x9e\\xfd/`8\\x93\\x1e\\xdd\\x0e\\xc4\\x04Wn[\\x97\\xe7}\\xafYAu\\xc9\\x0e\\xc8i&\\x15\\x1a\\x1ae\\xee\\xe8\\xf0)\\x97\\xa3\\xb4\\xea\\x00\\x80\\x16\\x1c\\xbe\\x17\\xc8\\xa9\\xb8\\xba\\x85\\xa3\\x07)\\xa0|\\xeb]\\xd38M\\xcb+v\\xac\\xf9?\\xf1,W\\x8fw\\x8a\\\\\\xc6}\\x9d^\\x8b>(\\x1a\"",
-            "video_metadata": null,
-            "tool_call": null,
-            "tool_response": null,
-            "part_metadata": null,
-            "audio_transcription": null,
-            "media_processing": null,
-            "speech_metadata": null,
-            "document_metadata": null,
-            "spreadsheet_metadata": null,
-            "audio_metadata": null
-          }
-        ],
-        "role": "model"
-      },
-      "citation_metadata": null,
-      "finish_message": null,
-      "token_count": null,
-      "finish_reason": "STOP",
-      "grounding_metadata": null,
-      "avg_logprobs": null,
-      "index": 0,
-      "logprobs_result": null,
-      "safety_ratings": null,
-      "url_context_metadata": null,
-      "continuation_token": null
-    }
-  ],
-  "create_time": null,
-  "model_version": "gemini-3.5-flash-lite",
-  "prompt_feedback": null,
-  "response_id": "U8kaa_yxDteE1sgPwN6UiQ8",
-  "usage_metadata": {
-    "cache_tokens_details": null,
-    "cached_content_token_count": null,
-    "candidates_token_count": 157,
-    "candidates_tokens_details": null,
-    "prompt_token_count": 635,
-    "prompt_tokens_details": [
-      {
-        "modality": "TEXT",
-        "token_count": 635
-      }
-    ],
-    "thoughts_token_count": null,
-    "tool_use_prompt_token_count": null,
-    "tool_use_prompt_tokens_details": null,
-    "total_token_count": 792,
-    "traffic_type": null
-  },
-  "model_status": null,
-  "automatic_function_calling_history": [],
-  "parsed": {
-    "duplicate_ids": [],
-    "rationale": "Ninguno de los candidatos describe la misma falla o causa raíz que el nuevo incidente. El nuevo incidente trata sobre la lentitud al abrir la pestaña de clientes corporativos con más de 10,000 registros. Los candidatos describen problemas en un dashboard de reportes distintos (INC-1003), lentitud en exportación a Excel (INC-1009), saturación en el pool de base de datos (INC-1005), una vulnerabilidad de seguridad (INC-1007) y un cambio cosmético de interfaz (INC-1004). La similitud textual no es suficiente para confirmar una misma causa raíz."
-  }
-}
+{}
 ```
 
 Justificación: N/D
@@ -5757,12 +5493,12 @@ Expectativas:
 
 | Feedback | Valor | Justificación / error |
 | --- | --- | --- |
-| duplicate_decision_exact | no | Decisión coincide: False; conjunto de IDs coincide: False. Obtenido: []; esperado: ['INC-1003']. |
-| short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1003']; esperado: ['INC-1003']. |
+| short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
+| dedup_rationale_groundedness | yes | La justificación se basa en la coincidencia de la clave de correlación y es técnicamente coherente con los datos provistos en la entrada, apoyándose en los síntomas y sin inventar causas adicionales. |
 ### (sin ID)
 
-Trace ID: tr-93f25e62414a03995ddc73ca4d6613ca
+Trace ID: tr-7423bda97a2099bb5736c68ac625f586
 
 Entrada:
 
@@ -5792,12 +5528,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:26 GMT",
+      "date": "Thu, 10 Dec 2026 16:07:58 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=224",
+      "server-timing": "gfet4t7; dur=312",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -6597,7 +6333,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-8963679fda618431d8b515d4143b4854
+Trace ID: tr-068c9c862ba7c3832fb547128538acf8
 
 Entrada:
 
@@ -6754,12 +6490,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:21 GMT",
+      "date": "Thu, 10 Dec 2026 16:07:52 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=12883",
+      "server-timing": "gfet4t7; dur=11959",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -6777,9 +6513,9 @@ Salida estructurada:
             "function_call": null,
             "function_response": null,
             "inline_data": null,
-            "text": "{\"duplicate_ids\": [\"INC-1001\"], \"rationale\": \"El candidato INC-1001 describe exactamente el mismo error HTTP 502 en la pasarela de pagos afectando las transacciones con tarjeta, lo cual corresponde a la misma falla y componente reportado en el incidente nuevo.\"}",
+            "text": "{\"duplicate_ids\": [\"INC-1001\"], \"rationale\": \"El incidente nuevo y el candidato INC-1001 describen exactamente el mismo síntoma y componente: un error HTTP 502 Bad Gateway en la pasarela de pagos al procesar tarjetas.\"}",
             "thought": null,
-            "thought_signature": "b\"\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{\\xbb\\xa9\\xb5\\xc1D\\xf7\\t\\x12p&\\xaa\\xa2\\xf6\\x06a\\xff\\xd9\\xd5\\xdbbK`\\xd9\\xd1\\x89s6\\x86\\xc7\\xca\\x04&)#J\\x13\\xee\\x92C:D\\x91Z\\xb54\\xfe\\x19\\xbeN\\xc3LTPkMJ\\x083I\\xc2\\xaf2\\xed\\xd9s\\x16\\xd7\\x88\\x05\\xc1J\\xecf\\x06\\xed\\xfb\\x8cY\\x01\\xda\\xe3\\xb6(\\x0c\\x06U\\xeb]i\\xa7\\x05\\x12~\\xb5r\\xbePq\\xf204F\\xcc\\x8e\\xdb\\xcf\\xb40M\\xc4\\xa8M\\xdf\\xca\\xd4\\x97\\x84Ggq\\xf4Xp'Cj\\x8dM&\\xdf\\x81\\x16\\xa3\\xa6\\x0b\\xc3\\xda\\\\\\x1c\\x88dw\\xa7\\xf5\\x02\\xcc\\xcb*wu+\\x95\\x08kP$\"",
+            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{\\x8eQ\\xff\\xe60j\\xca\\xf6B\\x9f\\x7f\\x05\\xd6\\x7fE\\xd9d\\x13ey(5\\xb8\\xf7O1\\xa6O1vn\\x1dhC\\xa3\\xd8\\xee\\x862\\xb2J+b\\xf2\\x17\\xa4Krq\\xd0\\xe3\\x17\\xbd\\xbf\\x8e\\xe4+\\xc9*\\xb0WD\\xfe?j-\\xb7\\xc3$\\xdf\\x80`d\\x84$\\xe6\\x98\\x1a\\x9e\\xd5lf\\x8d\\xefV>\\x1a\\x92\\x94\\xa5j\\xa1\\x90\\xfc\\xea\\xc5\\xabg\\xf8\\xbc\\xa5\\x90\\xbe5\\xf3jf!\\xfeU\\x9c\\xcaJY\\x92\\xd5\\x14q\\tq\\xb5\\xa0\\xf3\\x9d\\xc71\\x92;\\xcbN\\xb9\\xd2\\x81\\xe8,\\xa5\\xdd\\x89g\\x1b\\x15H\\xac\\x18\\x01\\x03\\xb8\\x8b\\x8fia\\xf0\\x90J\\x16\\x81'",
             "video_metadata": null,
             "tool_call": null,
             "tool_response": null,
@@ -6810,11 +6546,11 @@ Salida estructurada:
   "create_time": null,
   "model_version": "gemini-3.5-flash-lite",
   "prompt_feedback": null,
-  "response_id": "QMkaa4OwL5He0_gP-sGOsAo",
+  "response_id": "TM4aa_O4JMyEytMP19bfsQg",
   "usage_metadata": {
     "cache_tokens_details": null,
     "cached_content_token_count": null,
-    "candidates_token_count": 67,
+    "candidates_token_count": 61,
     "candidates_tokens_details": null,
     "prompt_token_count": 623,
     "prompt_tokens_details": [
@@ -6826,7 +6562,7 @@ Salida estructurada:
     "thoughts_token_count": null,
     "tool_use_prompt_token_count": null,
     "tool_use_prompt_tokens_details": null,
-    "total_token_count": 690,
+    "total_token_count": 684,
     "traffic_type": null
   },
   "model_status": null,
@@ -6835,7 +6571,7 @@ Salida estructurada:
     "duplicate_ids": [
       "INC-1001"
     ],
-    "rationale": "El candidato INC-1001 describe exactamente el mismo error HTTP 502 en la pasarela de pagos afectando las transacciones con tarjeta, lo cual corresponde a la misma falla y componente reportado en el incidente nuevo."
+    "rationale": "El incidente nuevo y el candidato INC-1001 describen exactamente el mismo síntoma y componente: un error HTTP 502 Bad Gateway en la pasarela de pagos al procesar tarjetas."
   }
 }
 ```
@@ -6859,10 +6595,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1001']; esperado: ['INC-1001']. |
 | short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificación del detector es técnicamente coherente con la decisión de duplicación, se apoya correctamente en los síntomas presentes en los datos (error HTTP 502 Bad Gateway en la pasarela de pagos), no inventa causas y diferencia de forma adecuada la similitud superficial identificando la misma falla probable en el componente indicado. |
 ### (sin ID)
 
-Trace ID: tr-c678f54c00422b9ac10b2e9539ce9840
+Trace ID: tr-27d2a7fe70f3c8dbf7c845df9da3a103
 
 Entrada:
 
@@ -6892,12 +6628,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:07 GMT",
+      "date": "Thu, 10 Dec 2026 16:07:39 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=592",
+      "server-timing": "gfet4t7; dur=256",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -7697,7 +7433,7 @@ Expectativas:
 | N/D | N/D | Sin feedback registrado |
 ### (sin ID)
 
-Trace ID: tr-6f96d46899a03a1a6da3e94f921f1b28
+Trace ID: tr-15678952b6b7959a4166b74e3e54cf64
 
 Entrada:
 
@@ -7847,97 +7583,7 @@ Entrada:
 Salida estructurada:
 
 ```json
-{
-  "sdk_http_response": {
-    "headers": {
-      "x-gemini-service-tier": "standard",
-      "content-type": "application/json; charset=UTF-8",
-      "vary": "Origin, X-Origin, Referer",
-      "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:06 GMT",
-      "server": "scaffolding on HTTPServer2",
-      "x-xss-protection": "0",
-      "x-frame-options": "SAMEORIGIN",
-      "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=1154",
-      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-      "transfer-encoding": "chunked"
-    },
-    "body": null
-  },
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "media_resolution": null,
-            "code_execution_result": null,
-            "executable_code": null,
-            "file_data": null,
-            "function_call": null,
-            "function_response": null,
-            "inline_data": null,
-            "text": "{\n  \"duplicate_ids\": [\n    \"INC-1001\"\n  ],\n  \"rationale\": \"El incidente nuevo describe una caída en la pasarela de cobros con error HTTP 502 al pagar, lo cual coincide exactamente con el reporte INC-1001 que reporta un error HTTP 502 Bad Gateway en el gateway de pagos.\"\n}",
-            "thought": null,
-            "thought_signature": "b'\\x12\\xa4\\x01\\n\\xa1\\x01\\x01X\\xd5\\x07{\\xa2\\x19\\x9b\\x9b\\xb0\\xda\\x89\\x8e\\x1b\\x86\\xed\\xe1\\xce\\xf8\\xe1\\xd3/\\x8e\\x06\\xf3%\\xa8P\\xc7B\\xdfFQi[\\xa5\\x96\\x99u\\xbaE&v\\x12VKr\\xd8\\xa0\\x183\\xda^\\x1c\\x18\\xa9\\xc4@<\\xd7a&\\x0c\\xa4\\xbf4\\xfd\\x14nS\\xfb\\x1c\\xba\\x85\\x9f\\xd8\\x9b\\xf8\\x02\\x8e\\xee\\tdt\\x16\\x90/ %?\\xc1\\xd2)\\xf3\\n\\x9b@s\\xeew\\x0c\\xdcT\\xe5f4A\\x0exG\\x80\\xba\\x15\\xadX\\x14\\xbdz\\x96<W\\x1a\\xdf~g\\xfd\\xaep\\x93\\x1aIgs\\xf7\\xcd\\xcb\\x91d\\x06+\\x93\\x03F\\xd1\\x91\\xa4\\xb1\\xed\\xc9\\x0b\\xa7(k\\x06\\x1f?g\\x8e\\xe2\\x88\\x82'",
-            "video_metadata": null,
-            "tool_call": null,
-            "tool_response": null,
-            "part_metadata": null,
-            "audio_transcription": null,
-            "media_processing": null,
-            "speech_metadata": null,
-            "document_metadata": null,
-            "spreadsheet_metadata": null,
-            "audio_metadata": null
-          }
-        ],
-        "role": "model"
-      },
-      "citation_metadata": null,
-      "finish_message": null,
-      "token_count": null,
-      "finish_reason": "STOP",
-      "grounding_metadata": null,
-      "avg_logprobs": null,
-      "index": 0,
-      "logprobs_result": null,
-      "safety_ratings": null,
-      "url_context_metadata": null,
-      "continuation_token": null
-    }
-  ],
-  "create_time": null,
-  "model_version": "gemini-3.5-flash-lite",
-  "prompt_feedback": null,
-  "response_id": "Pckaa-jqL76KiLMPzOiSqAs",
-  "usage_metadata": {
-    "cache_tokens_details": null,
-    "cached_content_token_count": null,
-    "candidates_token_count": 85,
-    "candidates_tokens_details": null,
-    "prompt_token_count": 635,
-    "prompt_tokens_details": [
-      {
-        "modality": "TEXT",
-        "token_count": 635
-      }
-    ],
-    "thoughts_token_count": null,
-    "tool_use_prompt_token_count": null,
-    "tool_use_prompt_tokens_details": null,
-    "total_token_count": 720,
-    "traffic_type": null
-  },
-  "model_status": null,
-  "automatic_function_calling_history": [],
-  "parsed": {
-    "duplicate_ids": [
-      "INC-1001"
-    ],
-    "rationale": "El incidente nuevo describe una caída en la pasarela de cobros con error HTTP 502 al pagar, lo cual coincide exactamente con el reporte INC-1001 que reporta un error HTTP 502 Bad Gateway en el gateway de pagos."
-  }
-}
+{}
 ```
 
 Justificación: N/D
@@ -7958,11 +7604,11 @@ Expectativas:
 | Feedback | Valor | Justificación / error |
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1001']; esperado: ['INC-1001']. |
-| short_circuit_strategy | yes | Estrategia obtenida: langgraph_semantic_agent; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
+| dedup_rationale_groundedness | yes | La justificación se basa en la coincidencia de la clave de correlación y es técnicamente coherente con la decisión de duplicación, apoyándose en los datos disponibles sin inventar causas ni contradecir la referencia. |
 ### (sin ID)
 
-Trace ID: tr-d72383b6c929c0728c767b32d5ed5031
+Trace ID: tr-c86eeb26d35a8ea86df1095e8fc46405
 
 Entrada:
 
@@ -7992,12 +7638,12 @@ Salida estructurada:
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Thu, 10 Dec 2026 15:46:02 GMT",
+      "date": "Thu, 10 Dec 2026 16:07:35 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=605",
+      "server-timing": "gfet4t7; dur=262",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -8798,13 +8444,13 @@ Expectativas:
 
 ## dedup_heuristic_baseline
 
-Run ID: 0eab506a67604ecea4c5b7011f8da94d
+Run ID: b645faab8c1f47cfb903717f926027e4
 Estado: FINISHED
 Trazas: 8
 
 ### INC-1006
 
-Trace ID: tr-0de37c44352d6b79acd543c8ab87062d
+Trace ID: tr-d36c1d7176f1d0412bda51b4f6404d67
 
 Entrada:
 
@@ -8853,10 +8499,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1001']; esperado: ['INC-1001']. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificación del detector es técnicamente coherente con la decisión de duplicación, ya que se basa en la coincidencia de la clave de correlación (payments-gateway:http-502-outage) presente en los datos, identificando correctamente el mismo fallo sin inventar causas adicionales. |
 ### INC-1008
 
-Trace ID: tr-4b6e2cef58eb7c0a9d6782698229da4f
+Trace ID: tr-fbd539154d2e64dde7ec10c3c0ae804d
 
 Entrada:
 
@@ -8905,10 +8551,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1003']; esperado: ['INC-1003']. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificación del detector es técnicamente coherente con la decisión de duplicación, ya que se basa en la coincidencia de la clave de correlación y los síntomas descritos son respaldados por los datos disponibles. |
 ### INC-3101
 
-Trace ID: tr-17e4f3dbbde4e9aa70d04afef5fd868b
+Trace ID: tr-38ea6005a591b79bf64c88c419859118
 
 Entrada:
 
@@ -8957,10 +8603,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: ['INC-1001']; esperado: ['INC-1001']. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificacion proporcionada es tecnicamente coherente con la decision, se apoya en los datos disponibles (coincidencia de clave de correlacion) y no inventa causas ni confunde similitud superficial, cumpliendo con los criterios requeridos. |
 ### INC-3202
 
-Trace ID: tr-dcc0b4329630619dc585d083f35ae61f
+Trace ID: tr-7952c88aa43ec1c391acbcf6f51bd128
 
 Entrada:
 
@@ -9005,10 +8651,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | no | Decisión coincide: False; conjunto de IDs coincide: False. Obtenido: []; esperado: ['INC-1001']. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | no | La justificacion del detector es extremadamente vaga ('Coincidencia de clave de correlacion') y contradice su propio resultado logico, ya que concluye que no es duplicado a pesar de tener una clave de grupo comun. Ademas, la referencia humana indica claramente que si es un duplicado basado en la misma caida de cobros, por lo que la justificacion no es tecnicamente coherente con una decision correcta. |
 ### INC-3203
 
-Trace ID: tr-b64fb017b7340bb8d5fca4354b5be18f
+Trace ID: tr-32405f3befacc905ba305f1542f1dff1
 
 Entrada:
 
@@ -9051,10 +8697,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | no | La justificacion del detector es extremadamente vaga y superficial ('Coincidencia de clave de correlacion'), lo cual contradice el resultado de que no es un duplicado y no demuestra un analisis tecnico coherente de los sintomas presentes en el incidente. |
 ### INC-4101
 
-Trace ID: tr-ae5f9fc1bb9cf026959a2ba4d12f990d
+Trace ID: tr-a97cf4c3fac3e885d0464d73ebf923c8
 
 Entrada:
 
@@ -9097,10 +8743,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: langgraph_semantic_agent. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificacion del detector es tecnicamente coherente con la decision tomada de no duplicar, ya que se alinea con el resultado esperado y respeta los sintomas analizados, diferenciando correctamente problemas especificos de disco frente a otras fallas. |
 ### INC-4102
 
-Trace ID: tr-6a54b8aa1ca6b2197bbb9bee83b06104
+Trace ID: tr-2b9a7313db4c0be764cec7fc7fab6440
 
 Entrada:
 
@@ -9143,10 +8789,10 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: semantic_short_circuit. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificación del detector es técnicamente coherente y se basa en la clave de correlación disponible, reflejando correctamente que el incidente no posee duplicados reales tal como se indica en las expectativas. |
 ### INC-4103
 
-Trace ID: tr-c0dfb27ddbe32e634635eac8db5ec097
+Trace ID: tr-df024db892f2cfe63a56f9434265507b
 
 Entrada:
 
@@ -9189,4 +8835,4 @@ Expectativas:
 | --- | --- | --- |
 | duplicate_decision_exact | yes | Decisión coincide: True; conjunto de IDs coincide: True. Obtenido: []; esperado: []. |
 | short_circuit_strategy | no | Estrategia obtenida: heuristic_fallback; esperada: semantic_short_circuit. El fallback no satisface el recorrido agéntico esperado. |
-| dedup_rationale_groundedness | None | AssessmentError(error_code='SCORER_ERROR', error_message='Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', stack_trace='Traceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 592, in _invoke_and_handle_tools\n    response_data = send_chat_request(\n                    ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\utils.py", line 120, in send_chat_request\n    raise ChatCompletionError(\nmlflow.genai.judges.adapters.utils.ChatCompletionError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 996, in run_scorer\n    value = call_with_retry(\n            ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\rate_limiter.py", line 248, in call_with_retry\n    result = fn()\n             ^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 997, in <lambda>\n    lambda: _invoke_scorer(scorer_func, eval_item), invocation_limiter, max_retries\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\evaluation\\harness.py", line 966, in _invoke_scorer\n    return scorer_func(\n           ^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 997, in run\n    return self._run_with_timeout(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1102, in _run_with_timeout\n    raise outcome["error"]\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1076, in _target\n    outcome["value"] = self.run(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 1018, in run\n    result = _to_python_scalar(self(**filtered))\n                               ^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\scorers\\base.py", line 346, in wrapper\n    return telemetry_wrapped(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 758, in __call__\n    feedback = _invoke_chat()\n               ^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\instructions_judge\\__init__.py", line 678, in _invoke_chat\n    return invoke_judge_model(\n           ^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\telemetry\\track.py", line 32, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\utils\\invocation_utils.py", line 99, in invoke_judge_model\n    output = adapter.invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\base_adapter.py", line 131, in invoke\n    output = self._invoke(input_params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 374, in _invoke\n    return self._invoke_with_tools(input_params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 463, in _invoke_with_tools\n    output = self._invoke_and_handle_tools(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\YeisonForero\\Desktop\\Talleres ISIA\\Talleres-ISIA\\.venv\\Lib\\site-packages\\mlflow\\genai\\judges\\adapters\\gateway_adapter.py", line 632, in _invoke_and_handle_tools\n    raise MlflowException(\nmlflow.exceptions.MlflowException: Failed to invoke judge model: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\n') |
+| dedup_rationale_groundedness | yes | La justificacion del detector es escueta pero tecnicamente coherente con el resultado de que no es duplicado, ya que se baso en la clave de correlacion y determino que no existen candidatos previos validos, coincidiendo con las expectativas de que es un incidente unico. |
