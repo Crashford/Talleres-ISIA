@@ -8,3 +8,7 @@ venv/
 .pytest_cache/
 .ruff_cache/
 .vscode/
+# Reportes y artefactos experimentales locales
+/evals/dedup_report.md
+/mlruns/
+/mlartifacts/

@@ -16,6 +16,7 @@ dependencies = [
     "pgvector>=0.4,<1",
     "numpy>=1.26",
     "psycopg[binary]>=3.3.9",
+    "mlflow>=3.14.0,<4",
 ]
 
 [tool.uv]
