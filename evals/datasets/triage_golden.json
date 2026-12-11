@@ -1,0 +1,122 @@
+[
+  {
+    "case_id": "TRIAGE-01",
+    "inputs": {
+      "incident_id": "TRIAGE-01",
+      "raw_text": "HTTP 502 en gateway de pagos con tarjeta"
+    },
+    "expectations": {
+      "severity": "P0",
+      "recommended_team": "Backend-Core",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-02",
+    "inputs": {
+      "incident_id": "TRIAGE-02",
+      "raw_text": "Cuenta personal bloqueada que menciona \"hoy mismo\""
+    },
+    "expectations": {
+      "severity": "P2",
+      "recommended_team": "Security-IAM",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-03",
+    "inputs": {
+      "incident_id": "TRIAGE-03",
+      "raw_text": "Dashboard histórico tarda 4.5 segundos con más de 10.000 órdenes"
+    },
+    "expectations": {
+      "severity": "P2",
+      "recommended_team": "Backend-Core",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-04",
+    "inputs": {
+      "incident_id": "TRIAGE-04",
+      "raw_text": "Solicitud estética de cambio de color del botón exportar CSV"
+    },
+    "expectations": {
+      "severity": "P3",
+      "recommended_team": "Backend-Core",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-05",
+    "inputs": {
+      "incident_id": "TRIAGE-05",
+      "raw_text": "PostgreSQL primario al 94% de conexiones con timeouts"
+    },
+    "expectations": {
+      "severity": "P1",
+      "recommended_team": "Data-DBA",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-06",
+    "inputs": {
+      "incident_id": "TRIAGE-06",
+      "raw_text": "Fuga de información entre empresas al alterar company_id en URL PDF, vulnerabilidad IDOR"
+    },
+    "expectations": {
+      "severity": "P0",
+      "recommended_team": "Security-IAM",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-07",
+    "inputs": {
+      "incident_id": "TRIAGE-07",
+      "raw_text": "Rotación programada de certificado TLS en staging que vence en 14 días"
+    },
+    "expectations": {
+      "severity": "P3",
+      "recommended_team": "Platform-SRE",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-08",
+    "inputs": {
+      "incident_id": "TRIAGE-08",
+      "raw_text": "Usuarios no pueden finalizar compras con tarjeta en checkout, sin mencionar HTTP 502"
+    },
+    "expectations": {
+      "severity": "P0",
+      "recommended_team": "Backend-Core",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-09",
+    "inputs": {
+      "incident_id": "TRIAGE-09",
+      "raw_text": "Reincidencia de fallos de cobro en carrito retail y checkout"
+    },
+    "expectations": {
+      "severity": "P0",
+      "recommended_team": "Backend-Core",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  },
+  {
+    "case_id": "TRIAGE-10",
+    "inputs": {
+      "incident_id": "TRIAGE-10",
+      "raw_text": "Ingress de Kubernetes en producción con timeouts frecuentes en el 35% de peticiones"
+    },
+    "expectations": {
+      "severity": "P1",
+      "recommended_team": "Platform-SRE",
+      "expected_agent_strategy": "langgraph_agent"
+    }
+  }
+]
