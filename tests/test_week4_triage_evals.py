@@ -1010,3 +1010,172 @@ def test_predict_fn_preserves_native_strategies_and_receives_only_inputs():
 
     with pytest.raises(TypeError):
         baseline(incident_id="TRIAGE-01", raw_text="x", expectations={})
+
+
+# ---------------------------------------------------------------------------
+# Regresión T043: los assessments del juez viven en las trazas persistidas
+# ---------------------------------------------------------------------------
+
+
+def _agent_request(case_id, raw_text="Reporte de prueba", references=None):
+    payload = {
+        "incident_id": case_id,
+        "raw_text": raw_text,
+        "references": list(references or []),
+    }
+    return json.dumps({
+        "model": "gemini-3.5-flash-lite",
+        "contents": [{"parts": [{"text": json.dumps(payload, ensure_ascii=False)}],
+                      "role": "user"}],
+    }, ensure_ascii=False)
+
+
+class _FakeAssessment:
+    def __init__(self, name, value=None, rationale="", error=None,
+                 create_time_ms=1000, source_id="gemini:/gemini-2.5-flash"):
+        self.name = name
+        self.value = value
+        self.rationale = rationale
+        self.error = error
+        self.error_message = None
+        self.create_time_ms = create_time_ms
+        self.assessment_id = f"a-{name}-{create_time_ms}"
+        self.valid = True
+        self.expectation = None
+        self.feedback = SimpleNamespace(value=value, error=error)
+        source_type = "LLM_JUDGE" if name == "triage_rationale_quality" else "CODE"
+        self.source = SimpleNamespace(source_type=source_type, source_id=source_id)
+
+
+class _FakeTrace:
+    def __init__(self, request, assessments, response=None, trace_id="tr-case",
+                 status="OK", request_metadata=None):
+        self.data = SimpleNamespace(
+            request=request, response=response, intermediate_outputs={}, spans=[],
+        )
+        self.info = SimpleNamespace(
+            assessments=assessments,
+            request_metadata=request_metadata or {},
+            tags={"mlflow.eval.requestId": trace_id},
+            trace_id=trace_id,
+            status=status,
+        )
+
+
+class _FakeTraceSearch:
+    def __init__(self, batches):
+        self.batches = [list(batch) for batch in batches]
+        self.calls = []
+
+    def __call__(self, **kwargs):
+        self.calls.append(dict(kwargs))
+        index = min(len(self.calls) - 1, len(self.batches) - 1)
+        return list(self.batches[index])
+
+
+def _judge_trace(case_id, value, create_time_ms=1000, error=None, internal=False):
+    judge = _FakeAssessment(
+        "triage_rationale_quality", value=value, create_time_ms=create_time_ms,
+        rationale="Justificación del juez." if value else "",
+        error=error,
+    )
+    request = _agent_request(case_id)
+    if internal:
+        request = json.dumps({"model": "gemini-3.5-flash-lite", "contents": []})
+    return _FakeTrace(request, [judge], trace_id=f"tr-{case_id}")
+
+
+def _regression_traces():
+    values = {
+        "TRIAGE-01": "yes", "TRIAGE-03": "yes", "TRIAGE-04": "yes",
+        "TRIAGE-05": "yes", "TRIAGE-06": "yes", "TRIAGE-07": "yes",
+        "TRIAGE-08": "yes", "TRIAGE-09": "yes", "TRIAGE-10": "no",
+    }
+    traces = [_judge_trace(case_id, value, create_time_ms=2000)
+              for case_id, value in values.items()]
+    traces.append(_judge_trace(
+        "TRIAGE-02", None, create_time_ms=2000,
+        error="429 RESOURCE_EXHAUSTED quota exceeded",
+    ))
+    traces.append(_judge_trace("TRIAGE-01", "no", create_time_ms=1000))
+    traces.append(_judge_trace("TRIAGE-99", "yes", internal=True))
+    return traces
+
+
+def test_judge_extraction_recovers_persisted_trace_assessments():
+    from evals.models import aggregate_judge_verdicts
+    from evals.run_triage_eval import collect_judge_verdicts
+
+    traces = _regression_traces()
+    search = _FakeTraceSearch([traces[:2], traces])
+    verdicts = collect_judge_verdicts(
+        SimpleNamespace(result_df=None),
+        experiment_id="2",
+        run_id="run-agent",
+        expected_case_ids={f"TRIAGE-{index:02d}" for index in range(1, 11)},
+        search_traces=search,
+        wait_attempts=3,
+        wait_seconds=0,
+    )
+
+    by_case = {verdict.case_id: verdict for verdict in verdicts}
+    assert len(verdicts) == 10
+    assert set(by_case) == {f"TRIAGE-{index:02d}" for index in range(1, 11)}
+    assert by_case["TRIAGE-01"].value == "yes"
+    assert by_case["TRIAGE-10"].value == "no"
+    assert by_case["TRIAGE-02"].status == "quota"
+    assert by_case["TRIAGE-02"].value is None
+    assert "TRIAGE-99" not in by_case
+
+    aggregate = aggregate_judge_verdicts(verdicts, total_cases=10)
+    assert aggregate.numerator == 8
+    assert aggregate.denominator == 9
+    assert aggregate.value == pytest.approx(8 / 9)
+    assert aggregate.coverage == pytest.approx(0.9)
+
+    assert len(search.calls) >= 2
+    first = search.calls[0]
+    assert first["experiment_id"] == "2"
+    assert first["run_id"] == "run-agent"
+    assert first["return_type"] == "list"
+
+
+def test_judge_extraction_uses_traces_when_result_df_lacks_judge_columns():
+    from evals.run_triage_eval import collect_judge_verdicts
+
+    pytest.importorskip("pandas")
+    import pandas as pd
+
+    traces = _regression_traces()
+    search = _FakeTraceSearch([traces])
+    frame = pd.DataFrame([
+        {"case_id": f"TRIAGE-{index:02d}", "outputs": {}} for index in range(1, 11)
+    ])
+    verdicts = collect_judge_verdicts(
+        SimpleNamespace(result_df=frame),
+        experiment_id="2",
+        run_id="run-agent",
+        expected_case_ids={f"TRIAGE-{index:02d}" for index in range(1, 11)},
+        search_traces=search,
+        wait_attempts=1,
+        wait_seconds=0,
+    )
+    assert len(verdicts) == 10
+
+
+def test_runner_recovers_judge_from_persisted_traces():
+    from evals.run_triage_eval import run_triage_eval
+
+    fake_mlflow = FakeMlflow()
+    traces = _regression_traces()
+    search = _FakeTraceSearch([traces])
+    summary = run_triage_eval(**_runner_kwargs(
+        fake_mlflow, experiment_id="2", trace_search=search,
+    ))
+
+    agent = summary["triage_langgraph_agent"]
+    assert agent["metrics"]["triage_rationale_quality/mean"] == pytest.approx(8 / 9)
+    assert agent["metrics"]["triage_rationale_quality/coverage"] == pytest.approx(0.9)
+    assert len([row for row in agent["cases"] if row["judge"]]) == 10
+    assert agent["judge"]["status"] == "partial"
+    assert all(call["experiment_id"] == "2" for call in search.calls)

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-10
 
-**Status**: Clarificada y especificada 2026-12-10; plan, tareas y auditoría de consistencia completados; remediación documental aprobada y aplicada; pendiente de aprobación humana para implementar; sin implementación ni resultados experimentales
+**Status**: Implementada técnicamente y evaluada con corridas reales; T001–T042 completadas. Calibración humana independiente pendiente, diferida por decisión del estudiante. Los resultados experimentales están documentados en `EVALS_LOG.md` y `evidence/H006/`.
 
 **Input**: User description: "Queremos evaluar cuantitativamente el desempeño del Agente de Triaje (LangGraphTriageAgent) frente al motor determinista por reglas (RuleBasedTriageClassifier) sobre los incidentes representativos del sistema, midiendo exactitud de severidad, exactitud de equipo, cumplimiento del contrato/estrategia y calidad de la justificación técnica con un juez LLM en nuestro servidor local de MLflow."
 

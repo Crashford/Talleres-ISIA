@@ -166,8 +166,8 @@ description: "Task list for H006 triage agent evaluations"
 
 **Purpose**: Separar la implementación/verificación offline de las actividades que requieren resultados reales, infraestructura y participación humana. **Ninguna tarea de esta fase debe marcarse completada durante la implementación offline.**
 
-- [ ] T041 Reto 3: con `db-eval` y MLflow activos, ejecutar `uv run --env-file .env python -m evals.seed_corpus`, `uv run --env-file .env python -m evals.run_dedup_eval` y `uv run --env-file .env python -m evals.run_triage_eval`; registrar los `run_id` reales de deduplicación y de `triage_rules_baseline`/`triage_langgraph_agent`, y no inventar métricas. **Depende de**: T040 y de la infraestructura/proveedor reales. **Done**: existen corridas reales identificadas con dataset y parámetros trazables.
-- [ ] T042 Reto 3: inspeccionar las corridas reales y verificar deduplicación con los ocho casos y sus tres métricas; triaje con dos corridas comparables, mismas diez entradas, ocho canónicos intactos, ausencia de `TRIAGE-*`, exclusión del propio incidente, cobertura del juez y distinción entre `yes`/`no`, error del proveedor, cuota, timeout, N/D y `fallback_unobserved` sin inferir causas. **Depende de**: T041. **Done**: observaciones reales registradas con limitaciones y sin resultados inventados.
+- [x] T041 Reto 3: con `db-eval` y MLflow activos, ejecutar `uv run --env-file .env python -m evals.seed_corpus`, `uv run --env-file .env python -m evals.run_dedup_eval` y `uv run --env-file .env python -m evals.run_triage_eval`; registrar los `run_id` reales de deduplicación y de `triage_rules_baseline`/`triage_langgraph_agent`, y no inventar métricas. **Depende de**: T040 y de la infraestructura/proveedor reales. **Done**: existen corridas reales identificadas con dataset y parámetros trazables.
+- [x] T042 Reto 3: inspeccionar las corridas reales y verificar deduplicación con los ocho casos y sus tres métricas; triaje con dos corridas comparables, mismas diez entradas, ocho canónicos intactos, ausencia de `TRIAGE-*`, exclusión del propio incidente, cobertura del juez y distinción entre `yes`/`no`, error del proveedor, cuota, timeout, N/D y `fallback_unobserved` sin inferir causas. **Depende de**: T041. **Done**: observaciones reales registradas con limitaciones y sin resultados inventados.
 - [ ] T043 Reto 3: realizar una ronda de calibración Humano-vs-Juez sobre una corrida identificada de los diez casos `TRIAGE-01`..`TRIAGE-10`; registrar severidad y equipo obtenidos, asignar el veredicto humano antes de revelar el del juez, registrar ambos veredictos y un comentario crítico por caso, calcular matriz de confusión 2×2 con TP, TN, FP y FN, acuerdo simple y Kappa de Cohen opcional, y formular una propuesta concreta de mejora de la rúbrica. Si faltan veredictos válidos, no calcular un acuerdo definitivo; no convertir errores o ausentes en `no`. **Depende de**: T042 y participación humana. **Done**: evidencia de calibración real, ciega, trazable y con limitaciones explícitas.
 - [ ] T044 Reto 3: crear/actualizar `EVALS_LOG.md` en la raíz cumpliendo exactamente la plantilla del Taller Autónomo de la Semana 4: encabezado con estudiante, fecha, modelos utilizados y servidor MLflow; Sección 1 «Comparación Cuantitativa: Baseline Determinista vs. Agentes LangGraph (MLflow 3)» con 1.1 deduplicación de ocho casos y `duplicate_decision_exact/mean`, `short_circuit_strategy/mean` y `dedup_rationale_groundedness/mean`; 1.2 triaje de diez casos y `severity_exact_match/mean`, `team_exact_match/mean`, `domain_contract_and_strategy/mean` y `triage_rationale_quality/mean` con su cobertura; run IDs y observaciones de casos relevantes. Sección 2 «Auditoría de Calibración Humano-vs-Juez» con los diez casos, severidad/equipo obtenidos, veredicto humano, veredicto del juez, acuerdo y comentario crítico, matriz 2×2 TP/TN/FP/FN, acuerdo simple y Kappa opcional, y propuesta de mejora de la rúbrica. Sección 3 «Análisis Arquitectónico y Metodológico» con ADR-006, comparación con LangSmith/Arize Phoenix/Langfuse, protección Ruff TID251, sesgos de autopreferencia/verbosidad/rationale-first, orden causal ADR-006/Constitución/Spec Kit, ambigüedades de clarify e inconsistencias de analyze. Sección 4 «Evidencia de Verificación» con salida completa de `uv run ruff check src/ evals/ tests/`, salida completa de `uv run pytest -v`, resúmenes reales de `run_dedup_eval`/`run_triage_eval` y descripción de la comprobación en MLflow UI o inspector CLI. No incluir secretos ni resultados no ejecutados. **Depende de**: T041, T042, T043. **Done**: `EVALS_LOG.md` cumple la plantilla exacta y refleja únicamente corridas reales y revisadas.
 - [ ] T045 Reto 3: archivar el informe y las evidencias reales en `evidence/H006/` sin secretos, incluida la salida de verificación, los resúmenes de corridas y la constancia de inspección en MLflow UI o inspector CLI; dejar constancia de las limitaciones (recuperación contextual, variabilidad del juez, modelo predeterminado no disponible, causa de fallback no expuesta). **Depende de**: T044. **Done**: evidencia real archivada; no se alteraron expectativas ni producción.
@@ -338,12 +338,12 @@ description: "Task list for H006 triage agent evaluations"
 
 ## Reto 3 Boundary
 
-Las tareas T041–T045 **no forman parte** de la implementación offline y no deben marcarse completadas en esta fase:
+Las tareas T041–T045 corresponden al cierre experimental y documental posterior a la implementación offline:
 
 - Requieren `db-eval`, MLflow, Gemini y resultados reales.
 - Requieren participación humana para la calibración y la diligencia de `EVALS_LOG.md`.
 - No se inventan métricas, veredictos ni evidencias.
-- La implementación offline termina en T040; T041–T045 quedan pendientes para revisión humana y ejecución real.
+- La implementación offline terminó en T040. Las corridas y su inspección respaldan T041 y T042 en `EVALS_LOG.md` y `evidence/H006/`. T043–T045 siguen abiertas.
 
 ---
 
@@ -353,7 +353,7 @@ Las tareas T041–T045 **no forman parte** de la implementación offline y no de
 - Las pruebas de una misma historia comparten archivo y no son paralelizables.
 - No se modifica `src/`, `evals/seed_corpus.py`, `evals/inspect_eval.py` ni las etiquetas del golden dataset.
 - No se alteran Roadmap, ADR-006 ni la Constitución.
-- `/speckit.analyze` ya se ejecutó y su remediación documental está aplicada; `/speckit.implement` sigue sin ejecutarse.
+- La auditoría de `/speckit.analyze` y su remediación documental precedieron a la implementación registrada en `d659177`.
 - No se realiza commit ni push.
 - `EVALS_LOG.md` se crea/actualiza solo en Reto 3 con resultados reales.
-- Bloqueos reales pendientes: Docker Desktop, `db-eval`, MLflow, `GEMINI_API_KEY`/cuota, disponibilidad de `gemini-2.5-flash` y revisor humano para la calibración.
+- El estudiante decidió diferir T043 para una actividad posterior. El instrumento `evidence/H006/triage_human_independent.md` está preparado para recabar valoraciones independientes. T044 depende de T043 y T045 depende de T044. Las tres tareas permanecen abiertas.

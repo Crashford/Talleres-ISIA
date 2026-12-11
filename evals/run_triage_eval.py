@@ -5,6 +5,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -241,9 +243,196 @@ def _find_column(columns, suffix):
     return None
 
 
-def collect_judge_verdicts(result, judge_model: str | None = None) -> list[JudgeVerdict]:
-    """Extrae un veredicto por caso desde ``result_df`` sin confiar en agregados."""
+CASE_ID_PATTERN = re.compile(r"TRIAGE-\d{2}")
 
+
+def _expected_cases(expected_case_ids=None) -> frozenset[str]:
+    return frozenset(str(item) for item in (expected_case_ids or EXPECTED_CASE_IDS))
+
+
+def _try_json(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        return json.loads(value)
+    except (json.JSONDecodeError, TypeError):
+        return None
+
+
+def _find_triage_payload(value, depth: int = 0):
+    """Busca el objeto de entrada con ``incident_id`` y ``raw_text``/``references``."""
+
+    if depth > 8:
+        return None
+    if isinstance(value, str):
+        parsed = _try_json(value)
+        return None if parsed is None else _find_triage_payload(parsed, depth + 1)
+    if isinstance(value, dict):
+        incident_id = value.get("incident_id")
+        if (isinstance(incident_id, str) and CASE_ID_PATTERN.fullmatch(incident_id)
+                and ("raw_text" in value or "references" in value)):
+            return value
+        for key in ("inputs", "request", "contents", "parts", "data", "payload", "text"):
+            if key in value:
+                found = _find_triage_payload(value[key], depth + 1)
+                if found is not None:
+                    return found
+        return None
+    if isinstance(value, (list, tuple)):
+        for item in value:
+            found = _find_triage_payload(item, depth + 1)
+            if found is not None:
+                return found
+    return None
+
+
+def _direct_incident_id(value, depth: int = 0):
+    if depth > 4:
+        return None
+    if isinstance(value, str):
+        parsed = _try_json(value)
+        return None if parsed is None else _direct_incident_id(parsed, depth + 1)
+    if isinstance(value, dict):
+        for key in ("incident_id", "case_id"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and CASE_ID_PATTERN.fullmatch(candidate):
+                return candidate
+        for key in ("inputs", "request", "outputs"):
+            if key in value:
+                found = _direct_incident_id(value[key], depth + 1)
+                if found:
+                    return found
+    return None
+
+
+def _trace_case_id(trace) -> str | None:
+    """Asocia una traza con su caso sin aceptar IDs ambiguos ni trazas internas."""
+
+    request_metadata = getattr(trace.info, "request_metadata", None) or {}
+    for source in (
+        getattr(trace.data, "request", None),
+        request_metadata.get("mlflow.traceInputs"),
+        getattr(trace.data, "response", None),
+        getattr(trace.data, "intermediate_outputs", None),
+    ):
+        payload = _find_triage_payload(source)
+        if payload is not None:
+            return payload.get("incident_id")
+        direct = _direct_incident_id(source)
+        if direct:
+            return direct
+    return None
+
+
+def _assessment_value(assessment):
+    value = getattr(assessment, "value", None)
+    if value is None:
+        feedback = getattr(assessment, "feedback", None)
+        value = getattr(feedback, "value", None)
+    return value.casefold() if isinstance(value, str) else None
+
+
+def _assessment_error(assessment):
+    for attribute in ("error", "error_message"):
+        value = getattr(assessment, attribute, None)
+        if value:
+            return value
+    feedback = getattr(assessment, "feedback", None)
+    value = getattr(feedback, "error", None) if feedback is not None else None
+    return value or None
+
+
+def _assessment_model(assessment, judge_model):
+    source = getattr(assessment, "source", None)
+    source_id = getattr(source, "source_id", "") or ""
+    if source_id.startswith("gemini:/"):
+        return source_id.split("/", 1)[1], source_id
+    return judge_model_name(judge_model), judge_uri(judge_model)
+
+
+def _verdict_from_assessment(case_id, assessment, judge_model) -> JudgeVerdict:
+    value = _assessment_value(assessment)
+    error = _assessment_error(assessment)
+    model, uri = _assessment_model(assessment, judge_model)
+    rationale = getattr(assessment, "rationale", "") or ""
+    if value in {"yes", "no"} and not error:
+        return JudgeVerdict(
+            case_id=case_id, value=value, rationale=str(rationale),
+            status="evaluated", judge_model=model, judge_uri=uri,
+        )
+    status = "unavailable" if _is_missing(error) else classify_judge_error(error)
+    return JudgeVerdict(
+        case_id=case_id, value=None, rationale=str(rationale), status=status,
+        error=None if _is_missing(error) else str(error),
+        judge_model=model, judge_uri=uri,
+    )
+
+
+def _prefer_verdict(candidate, created, current, current_created) -> bool:
+    candidate_valid = candidate.status == "evaluated"
+    current_valid = current.status == "evaluated"
+    if candidate_valid != current_valid:
+        return candidate_valid
+    return created >= current_created
+
+
+def _verdicts_from_traces(traces, expected, judge_model=None) -> list[JudgeVerdict]:
+    by_case: dict[str, tuple[JudgeVerdict, int]] = {}
+    for trace in traces:
+        case_id = _trace_case_id(trace)
+        if not case_id or case_id not in expected:
+            continue
+        for assessment in getattr(trace.info, "assessments", None) or []:
+            if getattr(assessment, "name", None) != JUDGE_NAME:
+                continue
+            verdict = _verdict_from_assessment(case_id, assessment, judge_model)
+            created = getattr(assessment, "create_time_ms", 0) or 0
+            current = by_case.get(case_id)
+            if current is None or _prefer_verdict(verdict, created, *current):
+                by_case[case_id] = (verdict, created)
+    return [by_case[case_id][0] for case_id in sorted(by_case)]
+
+
+def _search_run_traces(experiment_id, run_id, search_traces=None):
+    """Usa ``experiment_id`` y cae a ``locations``/``experiment_ids`` si hace falta."""
+
+    search = search_traces or mlflow.search_traces
+    if experiment_id is None:
+        return list(search(run_id=run_id, return_type="list"))
+    last_error = None
+    for extra in (
+        {"experiment_id": experiment_id},
+        {"locations": [str(experiment_id)]},
+        {"experiment_ids": [str(experiment_id)]},
+    ):
+        try:
+            return list(search(run_id=run_id, return_type="list", **extra))
+        except TypeError as error:
+            last_error = error
+    raise last_error
+
+
+def collect_judge_verdicts_from_traces(
+    experiment_id, run_id, *, expected_case_ids=None, search_traces=None,
+    wait_attempts: int = 3, wait_seconds: float = 1.0, judge_model=None,
+) -> list[JudgeVerdict]:
+    """Recupera assessments persistidos y tolera disponibilidad diferida."""
+
+    expected = _expected_cases(expected_case_ids)
+    attempts = max(1, int(wait_attempts))
+    delay = max(0.0, float(wait_seconds))
+    verdicts: list[JudgeVerdict] = []
+    for attempt in range(attempts):
+        traces = _search_run_traces(experiment_id, run_id, search_traces)
+        verdicts = _verdicts_from_traces(traces, expected, judge_model)
+        if len(verdicts) >= len(expected) or attempt == attempts - 1:
+            break
+        if delay:
+            time.sleep(delay)
+    return verdicts
+
+
+def _verdicts_from_result_df(result, judge_model=None) -> list[JudgeVerdict]:
     frame = getattr(result, "result_df", None)
     if frame is None:
         return []
@@ -275,6 +464,46 @@ def collect_judge_verdicts(result, judge_model: str | None = None) -> list[Judge
                 judge_uri=judge_uri(judge_model),
             ))
     return verdicts
+
+
+def _merge_verdicts(existing: dict[str, JudgeVerdict], incoming) -> None:
+    for verdict in incoming:
+        current = existing.get(verdict.case_id)
+        if current is None or (current.status != "evaluated"
+                               and verdict.status == "evaluated"):
+            existing[verdict.case_id] = verdict
+
+
+def collect_judge_verdicts(
+    result, judge_model: str | None = None, *, experiment_id=None, run_id=None,
+    expected_case_ids=None, search_traces=None, wait_attempts=None,
+    wait_seconds=None,
+) -> list[JudgeVerdict]:
+    """Extrae veredictos de ``result_df`` y completa desde trazas persistidas."""
+
+    expected = _expected_cases(expected_case_ids)
+    by_case: dict[str, JudgeVerdict] = {}
+    _merge_verdicts(by_case, (
+        verdict for verdict in _verdicts_from_result_df(result, judge_model)
+        if verdict.case_id in expected
+    ))
+    needs_traces = (
+        len(by_case) < len(expected)
+        or not any(verdict.status == "evaluated" for verdict in by_case.values())
+    )
+    if needs_traces and run_id is not None and search_traces is not None:
+        try:
+            trace_verdicts = collect_judge_verdicts_from_traces(
+                experiment_id, run_id, expected_case_ids=expected,
+                search_traces=search_traces,
+                wait_attempts=3 if wait_attempts is None else wait_attempts,
+                wait_seconds=1.0 if wait_seconds is None else wait_seconds,
+                judge_model=judge_model,
+            )
+        except Exception:
+            trace_verdicts = []
+        _merge_verdicts(by_case, trace_verdicts)
+    return [by_case[case_id] for case_id in sorted(by_case)]
 
 
 # ---------------------------------------------------------------------------
@@ -367,6 +596,17 @@ def build_calibration_template(metadata: RunMetadata, case_ids, judge_verdicts=N
 # ---------------------------------------------------------------------------
 
 
+def _make_collecting_predictor(inner, collected):
+    """Conserva la firma exacta ``(incident_id, raw_text)`` en la traza."""
+
+    def predict_fn(incident_id, raw_text):
+        output = inner(incident_id, raw_text)
+        collected[incident_id] = output
+        return output
+
+    return predict_fn
+
+
 def run_triage_eval(
     skip_judge: bool = False,
     *,
@@ -379,6 +619,8 @@ def run_triage_eval(
     isolation_snapshot: dict | None = None,
     isolation_checker=None,
     judge_verdicts=None,
+    experiment_id: str | None = None,
+    trace_search=None,
 ) -> dict:
     """Ejecuta las dos corridas comparables sobre el mismo dataset y corpus."""
 
@@ -395,6 +637,14 @@ def run_triage_eval(
     client = mlflow_client or mlflow
     client.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI") or DEFAULT_TRACKING_URI)
     client.set_experiment(EXPERIMENT_NAME)
+
+    resolved_experiment_id = experiment_id
+    if resolved_experiment_id is None:
+        getter = getattr(client, "get_experiment_by_name", None)
+        if callable(getter):
+            experiment = getter(EXPERIMENT_NAME)
+            resolved_experiment_id = getattr(experiment, "experiment_id", None)
+    search_traces_fn = trace_search or getattr(client, "search_traces", None)
 
     baseline = baseline_classifier or RuleBasedTriageClassifier(strategy="heuristic")
     recording = RecordingSemanticStore(environment.semantic_store)
@@ -419,12 +669,9 @@ def run_triage_eval(
         (AGENT_RUN_NAME, agent, recording),
     ):
         collected: dict[str, dict] = {}
-        inner_predict = build_predict_fn(classifier, store)
-
-        def predict_fn(incident_id, raw_text, _inner=inner_predict, _collected=collected):
-            output = _inner(incident_id, raw_text)
-            _collected[incident_id] = output
-            return output
+        predict_fn = _make_collecting_predictor(
+            build_predict_fn(classifier, store), collected,
+        )
 
         with client.start_run(run_name=run_name) as run:
             metadata = RunMetadata(
@@ -461,7 +708,13 @@ def run_triage_eval(
             elif skip_judge:
                 verdict_list = []
             else:
-                verdict_list = collect_judge_verdicts(result, judge_model)
+                verdict_list = collect_judge_verdicts(
+                    result, judge_model,
+                    experiment_id=resolved_experiment_id,
+                    run_id=run.info.run_id,
+                    expected_case_ids=EXPECTED_CASE_IDS,
+                    search_traces=search_traces_fn,
+                )
 
             judge_aggregate = aggregate_judge_verdicts(
                 verdict_list, total_cases=len(cases), skip_judge=skip_judge,
