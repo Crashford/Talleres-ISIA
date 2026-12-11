@@ -1,3 +1,20 @@
+<!--
+Sync Impact Report
+- Version change: 2.0.0 → 2.1.0
+- Modified principles: no existing principle removed or incompatibly redefined;
+  I–VIII are preserved intact. New principle added: IX. Evaluación sistemática de
+  agentes y calibración humana (ADR-006).
+- Added sections: Principio IX; cláusulas de aislamiento y calibración de la
+  evaluación en "Restricciones técnicas" y en "Flujo de desarrollo y puertas de
+  calidad".
+- Removed sections: none.
+- Templates reviewed: constitution-template (resolved layer: core, via
+  resolve-template.sh), spec-template, plan-template, tasks-template,
+  checklist-template. Dependent templates read the constitution at runtime and
+  require no edits here.
+- Follow-up TODOs: none. Ratification date preserved (2026-11-24).
+-->
+
 # Constitución de IncidentOps
 
 ## Core Principles
@@ -82,6 +99,34 @@ generativo siga disponible. Toda respuesta agéntica se valida contra el contrat
 de TriageResult antes de aceptarse; si no lo cumple, se aplica el respaldo
 determinista.
 
+### IX. Evaluación sistemática de agentes y calibración humana (ADR-006)
+Todo código de evaluación experimental MUST residir en `evals/`, fuera del código
+de producción y del núcleo hexagonal. El dominio, la aplicación y los adaptadores
+de entrada MUST NOT depender de mlflow ni de evals; las fronteras MUST
+verificarse mediante Ruff TID251 en src/domain/, src/application/ y
+src/adapters/inbound/. Las evaluaciones MUST utilizar infraestructura
+experimental dedicada mediante `profiles: ["eval"]` de Docker Compose, con los
+servicios `db-eval` y `mlflow`, puertos y volúmenes independientes. Las
+evaluaciones MUST NOT alterar los datos de la base operativa `db`; la
+configuración y la siembra experimental MUST usar exclusivamente
+EVAL_DATABASE_URL y conservar las guardas de seguridad existentes. Toda
+evaluación sistemática de agentes MUST combinar scorers deterministas sobre
+contratos estructurados y evaluadores LLM-as-a-Judge sobre la calidad de las
+justificaciones. El modelo del juez MUST ser parametrizable mediante
+GEMINI_JUDGE_MODEL, independientemente de GEMINI_MODEL; se MUST preferir un
+modelo distinto al evaluado cuando esté disponible y documentar los posibles
+sesgos cuando se utilice el mismo. Las pruebas automatizadas de datasets,
+scorers, jueces y runners MUST ser completamente offline mediante dobles de
+prueba, sin requerir Gemini, Docker, Internet ni un servidor MLflow activo. Los
+jueces LLM MUST someterse periódicamente a auditoría mediante veredictos
+humanos, matriz de confusión y análisis de acuerdos y desacuerdos. Las métricas
+MUST corresponder a resultados experimentales reales; se MUST distinguir errores
+del proveedor, resultados no disponibles y evaluaciones negativas, y MUST NOT
+modificarse las expectativas del golden dataset para favorecer resultados
+observados. La evaluación de agentes MUST conservar la separación entre
+exactitud funcional, cumplimiento del contrato, estrategia de ejecución y
+calidad de justificación.
+
 ## Restricciones técnicas
 
 La frontera hexagonal es obligatoria: el núcleo no conoce SQLite, PostgreSQL,
@@ -96,17 +141,31 @@ generativo y de la recuperación semántica; no dependen de Gemini, Internet ni
 Docker. Un cambio de motor o de driver requiere un ADR previo; ADR-001 se conserva
 para SQLite y ADR-004 rige el despliegue dual.
 
+El código de evaluación experimental MUST permanecer aislado en `evals/`; el
+dominio, la aplicación y los adaptadores de entrada MUST NOT depender de mlflow
+ni de evals, y Ruff TID251 MUST verificar esas fronteras en src/domain/,
+src/application/ y src/adapters/inbound/. La infraestructura experimental MUST
+ejecutarse exclusivamente mediante `profiles: ["eval"]` con los servicios
+`db-eval` y `mlflow`, puertos y volúmenes independientes, usando
+EVAL_DATABASE_URL y sin alterar los datos de la base operativa `db`. Esta
+separación preserva las decisiones de ADR-001 a ADR-005 y la independencia del
+núcleo respecto de las tecnologías de evaluación.
+
 ## Flujo de desarrollo y puertas de calidad
 
 Antes de implementar: especificar, clarificar, planificar, desglosar tareas,
 analizar consistencia y obtener aprobación humana. Cada especificación MUST
 expresar escenarios Given / When / Then y pruebas pytest trazables, con paridad
 REST/CLI/MCP y almacenamiento aislado. La verificación MUST incluir
-`uv run ruff check src/` y `uv run pytest -v`, además de pruebas offline con
-dobles del modelo generativo y de la recuperación semántica. Se conservan las
-regresiones de hitos anteriores. AGENTS.md mantiene el manual operativo;
-ROADMAP.md expresa visión de producto; los ADR registran decisiones estructurales
-inmutables. No afirmar resultados sin evidencia.
+`uv run ruff check src/ evals/ tests/` y `uv run pytest -v`, con pruebas
+completamente offline y la evaluación experimental ejecutada de forma
+independiente sobre infraestructura dedicada. Cada evaluación MUST preservar la
+trazabilidad de resultados (corridas, datasets y modelos) y la calibración
+humana de los jueces mediante veredictos humanos, matriz de confusión y análisis
+de acuerdos y desacuerdos. Se conservan las regresiones de hitos anteriores.
+AGENTS.md mantiene el manual operativo; ROADMAP.md expresa visión de producto;
+los ADR registran decisiones estructurales inmutables. No afirmar resultados sin
+evidencia.
 
 ## Governance
 
@@ -120,4 +179,4 @@ MAJOR. Los ADR aceptados se preservan; si una decisión cambia, se emite otro
 ADR. Cada plan y revisión MUST comprobar el cumplimiento de estos principios; una
 desviación requiere aprobación y registro explícitos.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-01
+**Version**: 2.1.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-10
