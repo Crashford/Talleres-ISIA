@@ -14,6 +14,7 @@ from src.adapters.outbound.langgraph_triage_agent import (
     LangGraphTriageAgent, RuleBasedTriageClassifier,
 )
 from src.adapters.outbound.sqlite_repository import SQLiteIncidentRepository
+from src.adapters.outbound.observability import configure_mlflow_tracing
 from src.application.ports import IncidentRepositoryPort
 
 SQLITE_PREFIX = "sqlite:///"
@@ -82,6 +83,7 @@ def _classifier(store=None):
 
 def create_incident_service(repo_factory=None):
     """Compone el servicio, manteniendo inyección de repositorios para pruebas."""
+    configure_mlflow_tracing()
     from src.application.services import IncidentService
 
     if repo_factory is not None and repo_factory is not repository_factory:

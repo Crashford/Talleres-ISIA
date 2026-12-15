@@ -1,0 +1,35 @@
+name: IncidentOps Week 5 Quality Gate
+on:
+  push:
+    branches: [main, 'entregable-*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACING_ENABLED: "false"
+      INCIDENTOPS_MCP_READONLY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sincronizar dependencias
+        run: uv sync
+      - name: Verificar lockfile versionado
+        run: git diff --exit-code -- uv.lock
+      - name: Ruff y fronteras hexagonales
+        run: uv run --locked ruff check src/ evals/ tests/
+      - name: Pruebas offline y cobertura minima del nucleo
+        run: uv run --locked pytest -v --cov=src/domain --cov=src/application --cov-report=term-missing --cov-fail-under=80
+      - name: Validar Compose
+        run: docker compose --profile eval config -q
+      - name: Validar YAML
+        run: uv run --locked python -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml')); print('CI YAML OK')"

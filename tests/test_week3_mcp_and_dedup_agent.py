@@ -1,6 +1,7 @@
 """Regresión y aceptación Semana 3: sin Gemini ni Docker."""
 import json
 import math
+from xml.etree import ElementTree
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -88,7 +89,7 @@ class FakeVerifier:
 
     def invoke(self, messages):
         self.calls += 1
-        assert "candidates" in json.loads(messages[1][1])
+        assert ElementTree.fromstring(messages[1][1]).find("candidates") is not None
         if self.fail:
             raise TimeoutError("simulated")
         return Verification(duplicate_ids=self.ids, rationale="deterministic test")

@@ -21,6 +21,8 @@ def _isolate_h005_environment(request, monkeypatch, tmp_path):
     """Aísla credenciales, DATABASE_URL y la composición CLI en cada prueba."""
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.setenv("MLFLOW_TRACING_ENABLED", "false")
+    monkeypatch.setenv("INCIDENTOPS_MCP_READONLY", "false")
     monkeypatch.setenv("DATABASE_URL", "sqlite:///" + str(tmp_path / "isolated_h005.db"))
 
     if request.node.get_closest_marker("real_cli_composition") is None:
