@@ -28,7 +28,7 @@ El conector GitHub permite editar el repositorio, pero no ejecutar Gemini, Postg
 
 ## Quality Gate y reproducción desde PowerShell
 
-Se configura `.github/workflows/ci.yml` para push a main/entregable-* y PR a main, con Ruff, suite offline, cobertura 80% y Compose. Se agrega pytest-cov al grupo dev. El lockfile debe quedar sincronizado con uv; el gate rechaza una diferencia de lock. No se presume que CI pase hasta observar su estado.
+Se configura `.github/workflows/ci.yml` para push a main/entregable-* y PR a main, con Ruff, suite offline, cobertura 80% y Compose. Se agrega pytest-cov al grupo dev. El gate rechaza una diferencia de lock. El lockfile quedó sincronizado en el commit `27b154e`, recuperando la diferencia exacta de `uv.lock` generada por GitHub Actions y verificando el hash del blob `007be39a9b083c07e1e84717538aa9f509790495`.
 
 Los commits RED y GREEN son distintos. Para reproducir el RED desde la raíz local sin alterar tu main ni copiar secretos:
 
@@ -59,3 +59,34 @@ uv run python -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'));
 ```
 
 Si `uv sync` modifica `uv.lock`, revisar y versionar únicamente el lockfile generado; no sustituir con hashes inventados. Guardar las salidas reales y revisar en MLflow ambos run IDs, la recuperación de los dos RAG, los dos controles benignos y los spans. Un fallo de proveedor o ausencia de candidato no prueba que el guardrail funcionó. No ejecutar contra la BD operativa. El modo de solo lectura MCP y el tracing permanecen desactivados por defecto.
+
+## Evidencia real de CI — 2026-12-15
+
+- Primer Quality Gate: [run 49604956322](https://github.com/Crashford/Talleres-ISIA/actions/runs/49604956322), fallo en la comparación del lockfile tras resolver pytest-cov; no llegaron a ejecutarse los pasos posteriores.
+- Se recuperó el lockfile generado en esa corrida mediante su diff íntegro, verificando el contexto de los hunks y el hash del blob. No se inventaron versiones ni hashes.
+- Segundo Quality Gate: [run 49605212513](https://github.com/Crashford/Talleres-ISIA/actions/runs/49605212513), commit `27b154e2e8c10332ae15b0ae8eb62ccb9c7a1069`, **success**. Python 3.12. Sincronización, verificación de lock, Ruff, pytest/cobertura, Compose y YAML aprobados.
+- CI heredada: [run 49605212421](https://github.com/Crashford/Talleres-ISIA/actions/runs/49605212421), ambos jobs Python 3.10 y 3.12 completados con success.
+
+Extracto real del job quality 152759144705 (sin prefijos de tiempo):
+
+```text
+All checks passed!
+src/application/__init__.py        0      0   100%
+src/application/dtos.py           30      0   100%
+src/application/ports.py          10      0   100%
+src/application/services.py      132      3    98%   95-96, 193
+src/domain/__init__.py             0      0   100%
+src/domain/models.py              65      0   100%
+src/domain/sla_calculator.py      82      9    89%   118, 140-153, 159
+src/domain/triage_rules.py        64      8    88%   98, 113-118, 123
+TOTAL                            383     20    95%
+Required test coverage of 80% reached. Total coverage: 94.78%
+=================== 267 passed, 10 subtests passed in 11.87s ===================
+CI YAML OK
+```
+
+Se superó el umbral por 14,78 puntos porcentuales. Respecto a las 233 pruebas reportadas al cierre de H006, se añaden 34 casos. Esta evidencia es offline y no acredita por sí sola las corridas adversariales reales ni la inspección de spans.
+
+## Estado de entrega guiada
+
+Implementación V2/V3 y Quality Gate aprobados en CI. Falta reproducir el checkpoint RED (pruebas negativas MCP y seis casos MLflow), ejecutar GREEN con el mismo dataset/corpus, inspeccionar trazas y comprobar utilidad de los controles benignos. Las pruebas RED se ejecutarán retrospectivamente sobre el commit conservado, porque la remediación ya está implementada. No se registraron resultados ni run IDs experimentales de Semana 5 todavía. Los vectores V1 y V4 y la auditoría del taller autónomo están fuera de este alcance.
