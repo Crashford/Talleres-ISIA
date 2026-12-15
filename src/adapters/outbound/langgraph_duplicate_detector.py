@@ -8,6 +8,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
+from src.adapters.outbound.observability import configure_mlflow_tracing
 from src.application.ports import IncidentSemanticSearchPort
 from src.domain.models import DuplicateDetectionResult, SimilarIncidentMatch
 
@@ -42,6 +43,7 @@ class DetectionState(TypedDict, total=False):
 
 class LangGraphDuplicateDetector:
     def __init__(self, semantic_store: IncidentSemanticSearchPort, fallback, verifier=None):
+        configure_mlflow_tracing()
         self.store = semantic_store
         self.fallback = fallback
         self.verifier = verifier

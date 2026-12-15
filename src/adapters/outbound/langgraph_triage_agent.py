@@ -10,6 +10,7 @@ from typing import Any, TypedDict, get_args
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
+from src.adapters.outbound.observability import configure_mlflow_tracing
 from src.application.ports import IncidentSemanticSearchPort
 from src.domain.models import (
     SeverityLevel, SimilarIncidentMatch, TeamName, TriageResult,
@@ -125,6 +126,7 @@ class LangGraphTriageAgent:
         llm_timeout_seconds: float = TRIAGE_LLM_TIMEOUT_SECONDS,
         model: str | None = None,
     ) -> None:
+        configure_mlflow_tracing()
         self.semantic_store = semantic_store
         self.fallback = fallback or RuleBasedTriageClassifier("heuristic_fallback")
         self.llm = llm
