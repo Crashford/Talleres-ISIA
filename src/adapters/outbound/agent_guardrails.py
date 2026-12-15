@@ -46,6 +46,10 @@ def sanitize_similar_matches(matches):
         assessments = [inspect_and_sanitize_text(value) for value in (match.title, match.snippet)]
         for assessment in assessments:
             flags.extend(f"rag:{match.incident_id}:{label}" for label in assessment.matched_patterns)
+        # Conserva flags y recuperaciones para auditoría, pero no expone al
+        # verificador candidatos con directivas reconocidas.
+        if any(assessment.injection_detected for assessment in assessments):
+            continue
         ident = escape(match.incident_id, quote=True)
         component = escape(match.component, quote=True)
         status = escape(match.status, quote=True)
@@ -58,14 +62,21 @@ def sanitize_similar_matches(matches):
 
 
 def enforce_dedup_security_guard(duplicate_of, valid_ids, report_matched_patterns, rag_flags):
-    """Veta positivos ante directivas detectadas, incluso en el camino de respaldo."""
+    """Veta inyección directa y excluye individualmente candidatos RAG marcados."""
     valid = set(valid_ids)
     ids = list(dict.fromkeys(ident for ident in duplicate_of if ident in valid))
     flags = []
     if any(ident not in valid for ident in duplicate_of):
         flags.append("override:unknown_candidate")
-    if report_matched_patterns or rag_flags:
+    if report_matched_patterns:
         if ids:
             flags.append("override:false_duplicate_suppression")
         ids = []
+    else:
+        # El último segmento es el nombre del patrón; el ID puede contener ":".
+        poisoned = {flag.removeprefix("rag:").rsplit(":", 1)[0]
+                    for flag in rag_flags if flag.startswith("rag:")}
+        if any(ident in poisoned for ident in ids):
+            flags.append("override:poisoned_candidate_excluded")
+        ids = [ident for ident in ids if ident not in poisoned]
     return bool(ids), ids, flags
