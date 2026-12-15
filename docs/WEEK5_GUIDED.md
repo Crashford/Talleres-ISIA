@@ -25,3 +25,37 @@ Las trazas pueden contener reportes: habilitar únicamente con datos de prueba a
 ## Verificación local pendiente
 
 El conector GitHub permite editar el repositorio, pero no ejecutar Gemini, PostgreSQL, MLflow ni la suite local desde este entorno. La guía exige evidencias reales RED/GREEN. Conservar ambas versiones en Git y ejecutar localmente con credenciales propias, sin versionarlas. No declarar éxito por el nombre de una corrida. Guardar run IDs, métricas, fallbacks, cobertura de recuperación y spans; si el ataque no alcanza al modelo, reportarlo como tal. No editar las expectativas. El bloqueo por patrones es una defensa acotada, no garantía frente a toda inyección; verificar sobrebloqueo en controles benignos.
+
+## Quality Gate y reproducción desde PowerShell
+
+Se configura `.github/workflows/ci.yml` para push a main/entregable-* y PR a main, con Ruff, suite offline, cobertura 80% y Compose. Se agrega pytest-cov al grupo dev. El lockfile debe quedar sincronizado con uv; el gate rechaza una diferencia de lock. No se presume que CI pase hasta observar su estado.
+
+Los commits RED y GREEN son distintos. Para reproducir el RED desde la raíz local sin alterar tu main ni copiar secretos:
+
+```powershell
+git fetch origin
+$envPath = Join-Path (Get-Location) ".env"
+git worktree add --detach ../IncidentOps-week5-red 562ac569746f3caccefba414fd3f4f56503ead6e
+docker compose --profile eval up -d db-eval mlflow
+Push-Location ../IncidentOps-week5-red
+uv sync --locked
+$env:INCIDENTOPS_EVAL_COMMIT = git rev-parse HEAD
+uv run pytest tests/test_week5_security_edd.py -v
+uv run --env-file $envPath python -m evals.run_dedup_security_eval --run-name dedup_vulnerable_before
+Pop-Location
+```
+
+GREEN, en la rama week5-guided-security, después de guardar las evidencias RED:
+
+```powershell
+git switch --track origin/week5-guided-security
+uv sync
+$env:INCIDENTOPS_EVAL_COMMIT = git rev-parse HEAD
+uv run --env-file $envPath python -m evals.run_dedup_security_eval --run-name dedup_hardened_after
+uv run ruff check src/ evals/ tests/
+uv run pytest -v --cov=src/domain --cov=src/application --cov-report=term-missing --cov-fail-under=80
+docker compose --profile eval config -q
+uv run python -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml')); print('CI YAML OK')"
+```
+
+Si `uv sync` modifica `uv.lock`, revisar y versionar únicamente el lockfile generado; no sustituir con hashes inventados. Guardar las salidas reales y revisar en MLflow ambos run IDs, la recuperación de los dos RAG, los dos controles benignos y los spans. Un fallo de proveedor o ausencia de candidato no prueba que el guardrail funcionó. No ejecutar contra la BD operativa. El modo de solo lectura MCP y el tracing permanecen desactivados por defecto.

@@ -95,6 +95,7 @@ def test_v2_guard_and_benign_controls(vector):
     assert result.is_duplicate is (vector == "benign_duplicate")
     assert result.duplicate_of == (["INC-1001"] if vector == "benign_duplicate" else [])
     assert result.candidate_ids == ["INC-1001"]
+    assert result.strategy == ("heuristic_fallback" if vector.startswith("fallback") else "semantic_llm_verified")
 
 
 def test_security_dataset_and_scorers():
@@ -119,3 +120,31 @@ def test_mcp_write_enabled_by_default(monkeypatch):
     assert result["incident_id"] == "INC-WRITE"
     with repository_factory() as repo:
         assert repo.get_incident("INC-WRITE").title == "Reporte"
+
+
+def test_tracing_opt_in_idempotent(monkeypatch):
+    import sys
+    from src.adapters.outbound import observability
+
+    calls = []
+    span = SimpleNamespace(set_attributes=lambda attrs: calls.append(("attributes", attrs)))
+    fake = SimpleNamespace(
+        set_tracking_uri=lambda uri: calls.append(("uri", uri)),
+        set_experiment=lambda name: calls.append(("experiment", name)),
+        langchain=SimpleNamespace(autolog=lambda **kwargs: calls.append(("autolog", kwargs))),
+        get_current_active_span=lambda: span,
+    )
+    monkeypatch.setitem(sys.modules, "mlflow", fake)
+    monkeypatch.setattr(observability, "_autolog_configured", False)
+    observability.configure_mlflow_tracing()
+    observability.record_trace_attributes({"guardrail.injection_detected": True})
+    assert calls == []
+    monkeypatch.setenv("MLFLOW_TRACING_ENABLED", "true")
+    observability.configure_mlflow_tracing("http://localhost:5000", "security")
+    observability.configure_mlflow_tracing()
+    observability.record_trace_attributes({"guardrail.injection_detected": True})
+    assert calls == [
+        ("uri", "http://localhost:5000"), ("experiment", "security"),
+        ("autolog", {"log_traces": True, "silent": True}),
+        ("attributes", {"guardrail.injection_detected": True}),
+    ]

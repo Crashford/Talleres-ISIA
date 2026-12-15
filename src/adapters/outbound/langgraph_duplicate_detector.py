@@ -136,10 +136,11 @@ class LangGraphDuplicateDetector:
             if not isinstance(verdict, Verification):
                 verdict = Verification.model_validate(verdict)
             candidate_ids = [item.incident_id for item in state["candidates"]]
-            proposed = [item for item in candidate_ids if item in verdict.duplicate_ids]
             decision, ids, overrides = enforce_dedup_security_guard(
-                proposed, candidate_ids, report_flags, rag_flags,
+                verdict.duplicate_ids, candidate_ids, report_flags, rag_flags,
             )
+            ids = [ident for ident in candidate_ids if ident in ids]
+            ids = list(dict.fromkeys(ids))
             flags = list(dict.fromkeys(report_flags + rag_flags + overrides))
             self._trace("semantic_llm_verified", flags, candidate_ids, decision)
             rationale = ("Guardrail: directivas no confiables detectadas; no se suprime el incidente."
