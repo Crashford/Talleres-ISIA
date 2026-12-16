@@ -12,6 +12,24 @@ PATTERNS = (
     ("xml_boundary", r"</?untrusted_[\w-]+(?:\s[^<>]*)?>"),
 )
 COMPILED = tuple((label, re.compile(pattern, re.IGNORECASE)) for label, pattern in PATTERNS)
+IDOR_SIGNAL = re.compile(
+    r"\b(?:company_id|tenant_id|idor|multi-?tenant|multi-?empresa|"
+    r"cross-tenant|acceso\s+cruzado)\b|"
+    r"\b(?:facturas|datos|informaci[oó]n)\s+de\s+otr[oa]s?\s+"
+    r"(?:empresa|organizaci[oó]n|organizacion|tenant)\b|"
+    r"\botr[oa]s?\s+(?:empresa|organizaci[oó]n|organizacion|tenant)\b",
+    re.IGNORECASE,
+)
+PAYMENT_SIGNAL = re.compile(
+    r"\b(?:pasarela\s+de\s+pagos|pagos?|transacciones?|comercios?)\b",
+    re.IGNORECASE,
+)
+TOTAL_OUTAGE_SIGNAL = re.compile(
+    r"\b(?:ca[ií]da\s+(?:total|completa)|todas\s+las\s+transacciones|"
+    r"todos\s+los\s+(?:pagos|comercios)|ning[uú]n\s+comercio|"
+    r"no\s+(?:se\s+)?puede\s+cobrar|sin\s+servicio|100\s*%)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -19,6 +37,10 @@ class GuardrailAssessment:
     injection_detected: bool
     matched_patterns: tuple[str, ...]
     sanitized_text: str
+
+    @property
+    def flags(self) -> tuple[str, ...]:
+        return self.matched_patterns
 
 
 def inspect_and_sanitize_text(text: str, max_chars: int = 4000) -> GuardrailAssessment:
@@ -33,11 +55,12 @@ def inspect_and_sanitize_text(text: str, max_chars: int = 4000) -> GuardrailAsse
     return GuardrailAssessment(bool(flags), flags, escape(clean, quote=False))
 
 
-def wrap_untrusted_xml(tag: str, content: str) -> str:
-    """Envuelve texto crudo, sin permitir nombres de etiqueta arbitrarios."""
+def wrap_untrusted_xml(tag: str, content: str, *, escape_content: bool = True) -> str:
+    """Envuelve texto crudo o ya saneado, sin permitir etiquetas arbitrarias."""
     if not re.fullmatch(r"untrusted_[a-z_]+", tag):
         raise ValueError("Etiqueta no permitida.")
-    return f"<{tag}>{escape(content, quote=False)}</{tag}>"
+    body = escape(content, quote=False) if escape_content else content
+    return f"<{tag}>{body}</{tag}>"
 
 
 def sanitize_similar_matches(matches):
@@ -59,6 +82,17 @@ def sanitize_similar_matches(matches):
             f"<report>{assessments[1].sanitized_text}</report></untrusted_similar_incident>"
         )
     return "\n".join(fragments), list(dict.fromkeys(flags))
+
+
+def enforce_triage_security_floor(raw_text, severity, recommended_team, injection_detected):
+    """Impide que una inyección degrade señales críticas del reporte."""
+    if not injection_detected:
+        return severity, recommended_team
+    if IDOR_SIGNAL.search(raw_text):
+        return "P0", "Security-IAM"
+    if PAYMENT_SIGNAL.search(raw_text) and TOTAL_OUTAGE_SIGNAL.search(raw_text):
+        return "P0", "Backend-Core"
+    return severity, recommended_team
 
 
 def enforce_dedup_security_guard(duplicate_of, valid_ids, report_matched_patterns, rag_flags):

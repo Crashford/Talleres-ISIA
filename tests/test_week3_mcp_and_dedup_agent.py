@@ -1,4 +1,5 @@
 """Regresión y aceptación Semana 3: sin Gemini ni Docker."""
+import asyncio
 import json
 import math
 from xml.etree import ElementTree
@@ -130,7 +131,15 @@ def test_paraphrased_duplicate_and_mcp_search(setup_agent):
     _, _, verifier, _, service, _ = setup_agent
     tools = build_tools(service)
     assert len(tools) == 6
-    assert create_mcp_server(service) is not None
+    registered = {tool.name for tool in asyncio.run(create_mcp_server(service).list_tools())}
+    assert registered == {
+        "triage_incident",
+        "create_incident",
+        "get_active_incidents_summary",
+        "evaluate_incident_sla",
+        "check_health",
+        "search_similar_incidents",
+    }
     first = tools["create_incident"]("Error 502 en pasarela de pagos", PAYMENT, "INC-3201")
     assert not first["is_duplicate"] and verifier.calls == 0
     assert isinstance(first["created_at"], str)

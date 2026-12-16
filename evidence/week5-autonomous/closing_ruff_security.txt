@@ -1,0 +1,4 @@
+$ uv run ruff check --select S src/
+All checks passed!
+
+Exit code: 0

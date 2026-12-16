@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from pydantic import BaseModel, StrictStr
+from pydantic import BaseModel, Field, StrictStr
 
 
 class HealthResponse(BaseModel):
@@ -11,8 +11,8 @@ class HealthResponse(BaseModel):
 
 
 class TriageRequest(BaseModel):
-    incident_id: StrictStr
-    raw_text: StrictStr
+    incident_id: StrictStr = Field(max_length=64)
+    raw_text: StrictStr = Field(max_length=4000)
 
 
 class TriageResponse(BaseModel):
@@ -44,9 +44,9 @@ class ActiveIncidentsSummaryResponse(BaseModel):
 
 
 class CreateIncidentRequest(BaseModel):
-    title: StrictStr
-    raw_text: StrictStr
-    incident_id: str | None = None
+    title: StrictStr = Field(max_length=200)
+    raw_text: StrictStr = Field(max_length=4000)
+    incident_id: str | None = Field(default=None, max_length=64)
     created_at: str | None = None
     status: str | None = None
 

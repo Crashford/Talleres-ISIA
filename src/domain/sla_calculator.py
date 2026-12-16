@@ -149,7 +149,8 @@ def _run_demo() -> None:
     for index, (sev, created, checked, expected) in enumerate(cases, 1):
         incident = Incident(f"DEMO-{index}", "Prueba SLA", "reporting-api", sev, "OPEN", created)
         result = evaluate_sla_status(incident, checked)
-        assert result.elapsed_minutes == expected, (index, result.elapsed_minutes, expected)
+        if result.elapsed_minutes != expected:
+            raise AssertionError((index, result.elapsed_minutes, expected))
         print(f"{incident.incident_id}: {sev}, minutos={result.elapsed_minutes}, "
               f"esperados={expected}, escalamiento={result.requires_escalation}, "
               f"incumplido={result.is_breached} OK")

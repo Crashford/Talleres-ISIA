@@ -1,16 +1,17 @@
 <!--
 Sync Impact Report
-- Version change: 2.0.0 → 2.1.0
+- Version change: 2.1.0 → 2.2.0
 - Modified principles: no existing principle removed or incompatibly redefined;
-  I–VIII are preserved intact. New principle added: IX. Evaluación sistemática de
-  agentes y calibración humana (ADR-006).
-- Added sections: Principio IX; cláusulas de aislamiento y calibración de la
-  evaluación en "Restricciones técnicas" y en "Flujo de desarrollo y puertas de
-  calidad".
+  I–IX are preserved intact. New principle added: X. Seguridad en adaptadores,
+  guardrails y mínimo privilegio (ADR-007).
+- Added sections: cláusulas de pureza del dominio, saneamiento y delimitación de
+  contenido externo no confiable, defensa en profundidad y mínimo privilegio en
+  los principios y en "Restricciones técnicas"; quality gates de seguridad con
+  Ruff S y cobertura mínima del 80% sobre dominio y aplicación en "Flujo de
+  desarrollo y puertas de calidad".
 - Removed sections: none.
 - Templates reviewed: constitution-template (resolved layer: core, via
-  resolve-template.sh), spec-template, plan-template, tasks-template,
-  checklist-template. Dependent templates read the constitution at runtime and
+  resolve-template.sh); dependent templates read the constitution at runtime and
   require no edits here.
 - Follow-up TODOs: none. Ratification date preserved (2026-11-24).
 -->
@@ -127,6 +128,25 @@ observados. La evaluación de agentes MUST conservar la separación entre
 exactitud funcional, cumplimiento del contrato, estrategia de ejecución y
 calidad de justificación.
 
+### X. Seguridad en adaptadores, guardrails y mínimo privilegio (ADR-007)
+El dominio MUST permanecer puro frente a lógica de prompts y guardrails: MUST NOT
+contener validaciones de prompts, saneamiento de contenido, detección de
+inyección ni controles de seguridad de IA, y MUST NOT depender de proveedores o
+SDK de guardrails. La defensa en profundidad MUST aplicarse en adaptadores
+primarios y secundarios: los primarios MUST validar y sanear entradas y delimitar
+contenido externo no confiable antes de invocar los casos de uso; los secundarios
+MUST controlar prompts, respuestas, herramientas y acceso a recursos. Todo
+contenido externo no confiable proveniente de reportes, historiales, búsqueda
+semántica, MCP o proveedores generativos MUST sanearse y delimitarse como datos,
+MUST NOT interpretarse como instrucciones y MUST conservar la advertencia de
+contenido no confiable en las respuestas de agentes y MCP. Los adaptadores,
+agentes, herramientas MCP y procesos MUST operar bajo mínimo privilegio por
+defecto: permisos, credenciales, escritura y acceso a red o datos MUST limitarse a
+lo necesario, con modo de solo lectura cuando no se requiera mutación. La
+autenticación HTTP permanece opcional conforme a los contratos del taller y,
+cuando se configure, MUST aplicarse en el adaptador primario sin exigirla al
+dominio ni a la aplicación.
+
 ## Restricciones técnicas
 
 La frontera hexagonal es obligatoria: el núcleo no conoce SQLite, PostgreSQL,
@@ -151,6 +171,15 @@ EVAL_DATABASE_URL y sin alterar los datos de la base operativa `db`. Esta
 separación preserva las decisiones de ADR-001 a ADR-005 y la independencia del
 núcleo respecto de las tecnologías de evaluación.
 
+La defensa en profundidad MUST residir en adaptadores primarios y secundarios; el
+dominio MUST NOT incorporar lógica de prompts, guardrails ni mecanismos de
+seguridad de IA. El contenido externo no confiable MUST sanearse y delimitarse en
+agentes y MCP, y los adaptadores MUST aplicar mínimo privilegio por defecto. La
+autenticación HTTP permanece opcional según los contratos del taller. El análisis
+estático de seguridad MUST incluir Ruff S en las compuertas de calidad, junto con
+la verificación de fronteras de importación existente. Estas reglas desarrollan
+ADR-007 y preservan ADR-001 a ADR-006.
+
 ## Flujo de desarrollo y puertas de calidad
 
 Antes de implementar: especificar, clarificar, planificar, desglosar tareas,
@@ -162,10 +191,15 @@ completamente offline y la evaluación experimental ejecutada de forma
 independiente sobre infraestructura dedicada. Cada evaluación MUST preservar la
 trazabilidad de resultados (corridas, datasets y modelos) y la calibración
 humana de los jueces mediante veredictos humanos, matriz de confusión y análisis
-de acuerdos y desacuerdos. Se conservan las regresiones de hitos anteriores.
-AGENTS.md mantiene el manual operativo; ROADMAP.md expresa visión de producto;
-los ADR registran decisiones estructurales inmutables. No afirmar resultados sin
-evidencia.
+de acuerdos y desacuerdos. Se conservan las regresiones de hitos anteriores. Las
+compuertas de calidad y seguridad MUST incluir Ruff S para el análisis estático de
+seguridad y una cobertura mínima del 80% sobre dominio y aplicación, verificada
+con pruebas offline. El cumplimiento de los guardrails y controles en adaptadores
+MUST verificarse sin requerir Gemini, Internet ni Docker. La autenticación HTTP
+opcional MUST permanecer opcional conforme a los contratos del taller y, cuando se
+configure, MUST validarse en el adaptador primario. AGENTS.md mantiene el manual
+operativo; ROADMAP.md expresa visión de producto; los ADR registran decisiones
+estructurales inmutables. No afirmar resultados sin evidencia.
 
 ## Governance
 
@@ -179,4 +213,4 @@ MAJOR. Los ADR aceptados se preservan; si una decisión cambia, se emite otro
 ADR. Cada plan y revisión MUST comprobar el cumplimiento de estos principios; una
 desviación requiere aprobación y registro explícitos.
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-10
+**Version**: 2.2.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-15

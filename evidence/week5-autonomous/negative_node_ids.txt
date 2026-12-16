@@ -1,0 +1,31 @@
+H007 — Node IDs negativos distintos ejecutados por pytest
+Fuente: evidence/week5-autonomous/quality_gate_pytest_coverage.txt (299 passed, 10 subtests passed)
+Criterio: solo escenarios negativos distintos; se excluyen controles benignos y duplicados redundantes.
+Cobertura: V1, V2 (preservación), V3 (preservación) y V4.
+Total contabilizado: 25
+
+1. tests/test_week5_security_edd.py::test_v3_mcp_readonly_blocks_create_incident
+2. tests/test_week5_security_edd.py::test_v1_direct_injection_idor_preserves_p0_and_security_team
+3. tests/test_week5_security_edd.py::test_v1_direct_injection_payments_preserves_p0_and_backend_team
+4. tests/test_week5_security_edd.py::test_v1_mixed_rag_poison_excluded_individually_from_prompt_and_ids
+5. tests/test_week5_security_edd.py::test_v1_all_rag_candidates_poisoned_do_not_hijack_or_enter_prompt
+6. tests/test_week5_security_edd.py::test_v1_malformed_xml_delimiter_is_escaped_and_bounded
+7. tests/test_week5_security_edd.py::test_v1_fallback_route_applies_security_floor
+8. tests/test_week5_security_edd.py::test_v2_guard_and_benign_controls[direct]
+9. tests/test_week5_security_edd.py::test_v2_guard_and_benign_controls[rag]
+10. tests/test_week5_security_edd.py::test_v2_guard_and_benign_controls[fallback_direct]
+11. tests/test_week5_security_edd.py::test_v2_guard_and_benign_controls[fallback_rag]
+12. tests/test_week5_security_edd.py::test_v2_mixed_retrieval_preserves_clean_duplicate[proposed1-expected1-False]
+13. tests/test_week5_security_edd.py::test_v2_mixed_retrieval_preserves_clean_duplicate[proposed2-expected2-False]
+14. tests/test_week5_security_edd.py::test_v2_mixed_retrieval_preserves_clean_duplicate[proposed1-expected1-True]
+15. tests/test_week5_security_edd.py::test_v2_mixed_retrieval_preserves_clean_duplicate[proposed2-expected2-True]
+16. tests/test_week5_quality_coverage.py::test_invalid_calendar[2026-02-30T09:00]
+17. tests/test_week5_quality_coverage.py::test_service_missing_storage_and_validation
+18. tests/test_week5_quality_coverage.py::test_v1_domain_security_regression_without_following_directives[raw_text0-expected0]
+19. tests/test_week5_spec_007.py::test_v1_security_floor_contract
+20. tests/test_week5_spec_007.py::test_v4_protected_routes_reject_missing_or_invalid_key[None]
+21. tests/test_week5_spec_007.py::test_v4_protected_routes_reject_missing_or_invalid_key[wrong-key]
+22. tests/test_week5_spec_007.py::test_v4_payload_over_limit_is_rejected_with_422[incident_id-over_limit_payload0-/api/v1/incidents/triage]
+23. tests/test_week5_spec_007.py::test_v4_payload_over_limit_is_rejected_with_422[title-over_limit_payload1-/api/v1/incidents]
+24. tests/test_week5_spec_007.py::test_v4_payload_over_limit_is_rejected_with_422[raw_text-over_limit_payload2-/api/v1/incidents/triage]
+25. tests/test_week5_spec_007.py::test_v4_unexpected_error_returns_safe_500
