@@ -1,0 +1,4 @@
+$ uv run ruff check src/ evals/ tests/
+All checks passed!
+
+Exit code: 0

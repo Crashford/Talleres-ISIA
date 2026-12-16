@@ -1,8 +1,11 @@
 """Adaptador REST de IncidentOps."""
 
+import hmac
+import logging
+import os
 from dataclasses import asdict
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from src.adapters.inbound.api.schemas import (
@@ -16,9 +19,31 @@ from src.application.services import (
     ValidationError,
 )
 
+logger = logging.getLogger(__name__)
+INTERNAL_ERROR_DETAIL = "Error interno inesperado al procesar la solicitud."
+AUTH_ERROR_DETAIL = "Credencial de API requerida o inválida."
+PROTECTED_PREFIX = "/api/v1/incidents"
+
 
 def create_app(repo_factory=repository_factory, service_factory=None) -> FastAPI:
     app = FastAPI(title="IncidentOps")
+
+    @app.middleware("http")
+    async def optional_api_key(request: Request, call_next):
+        configured = os.getenv("INCIDENTOPS_API_KEY", "")
+        if configured and request.url.path.startswith(PROTECTED_PREFIX):
+            provided = request.headers.get("X-API-Key")
+            valid = bool(provided) and hmac.compare_digest(
+                provided.encode("utf-8"), configured.encode("utf-8"),
+            )
+            if not valid:
+                return JSONResponse(status_code=401, content={"detail": AUTH_ERROR_DETAIL})
+        return await call_next(request)
+
+    @app.exception_handler(Exception)
+    async def unexpected_exception_handler(request: Request, error: Exception):
+        logger.error("Error interno inesperado en la API.")
+        return JSONResponse(status_code=500, content={"detail": INTERNAL_ERROR_DETAIL})
 
     def service():
         if service_factory is not None:

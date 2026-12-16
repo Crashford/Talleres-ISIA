@@ -1,0 +1,13 @@
+$ uv run pytest tests/test_week3_mcp_and_dedup_agent.py::test_paraphrased_duplicate_and_mcp_search -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\YeisonForero\Desktop\Talleres ISIA\Talleres-ISIA\.venv\Scripts\python.exe
+rootdir: C:\Users\YeisonForero\Desktop\Talleres ISIA\Talleres-ISIA
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.16.3, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_week3_mcp_and_dedup_agent.py::test_paraphrased_duplicate_and_mcp_search PASSED [100%]
+
+============================== 1 passed in 3.17s ==============================
+
+Exit code: 0

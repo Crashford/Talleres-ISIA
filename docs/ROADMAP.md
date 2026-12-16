@@ -8,6 +8,7 @@
 | H004 — Persistencia relacional dedicada y runtime en contenedores | Preparar la ejecución reproducible en contenedores con base de datos relacional dedicada y chequeo real de conectividad operativa. | Cerrado; dos arranques consecutivos, `api` y `db` healthy, `/health` HTTP 200, 96 pruebas y 10 subpruebas. Evidencia en `evidence/H004-verify.md`. |
 | H005 — Triaje Agéntico con Respaldo Determinista | Clasificar la severidad, el componente, el equipo responsable y la clave de correlación de los incidentes mediante un agente inteligente que utilice el historial de incidentes similares como referencia, preservando el motor determinista como respaldo automático en REST, CLI y MCP. | Planificado. |
 | H006 — Evaluación Sistemática de Agentes (Graders & Evals) | Disponer de una suite reproducible que compare cuantitativamente los clasificadores deterministas heredados frente a los agentes LangGraph mediante métricas exactas y calidad de justificación con LLM-as-a-Judge, sobre una plataforma de evaluación autohospedada en contenedores. | Implementado técnicamente y evaluado con corridas reales; calibración humana independiente pendiente, diferida por decisión del estudiante. Evidencia en `EVALS_LOG.md` y `evidence/H006/`. |
+| H007 — Endurecimiento de Seguridad en Adaptadores y Quality Gates | Describir la defensa en profundidad de los vectores V1–V4 mediante controles de seguridad en adaptadores, preservando la pureza del dominio y estableciendo compuertas de calidad y seguridad. | Planificado. |
 
 ## Cierre del taller autónomo
 

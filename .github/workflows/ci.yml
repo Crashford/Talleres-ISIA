@@ -27,6 +27,8 @@ jobs:
         run: git diff --exit-code -- uv.lock
       - name: Ruff y fronteras hexagonales
         run: uv run --locked ruff check src/ evals/ tests/
+      - name: Ruff S (seguridad)
+        run: uv run --locked ruff check --select S src/
       - name: Pruebas offline y cobertura minima del nucleo
         run: uv run --locked pytest -v --cov=src/domain --cov=src/application --cov-report=term-missing --cov-fail-under=80
       - name: Validar Compose

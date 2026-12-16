@@ -1,0 +1,5 @@
+$ docker compose --profile eval config -q
+WARNING: Error loading config file: open C:\Users\YeisonForero\.docker\config.json: Access is denied.
+WARNING: Error loading config file: open C:\Users\YeisonForero\.docker\config.json: Access is denied.
+
+Exit code: 0
